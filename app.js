@@ -124,6 +124,8 @@ function selectProject(id){
  selected=id;
  const p=work[id],img=prepareImage(id);
  $('work').dataset.theme=id;
+ // CampusQuiz requires its own tab. Its screenshot and zoom stay here.
+ $('live').hidden=id==='campus';
  choices.forEach((btn,i)=>{
   const active=btn.dataset.feature===id;
   btn.setAttribute('aria-pressed',String(active));
