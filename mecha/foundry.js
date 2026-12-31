@@ -3,7 +3,7 @@ import * as T from './three.js';
 // Local drawing coordinates: x across from the spine, y down, z toward the
 // viewer. Mirror the tooling, never the finished lighting or decal text.
 export function foundry(){
-  const rig={},parts=[],uniforms={clay:{value:0},distanceToModel:{value:5300},gaze:{value:new T.Vector2()}};
+  const rig={},parts=[],uniforms={sweep:{value:-1000},clay:{value:0},distanceToModel:{value:5300},gaze:{value:new T.Vector2()}};
   let group,sign=1;
   const palette=new Map();
   const material=new T.ShaderMaterial({uniforms,side:T.DoubleSide,
@@ -18,12 +18,14 @@ export function foundry(){
       attribute float finish;
       uniform float distanceToModel;
       varying vec3 n,coat,p,bindPoint,bindNormal;
-      varying float kind;
+      varying float kind,scanDepth;
       void main(){
         vec4 q=modelViewMatrix*vec4(position,1.);
         vec4 clip=projectionMatrix*q;
         eyePosition=vec3(-q.xy,distanceToModel-(q.z+3500.));
-        shadowCoord=(keyMatrix*modelMatrix*vec4(position,1.)).xyz;
+        vec4 world=modelMatrix*vec4(position,1.);
+        shadowCoord=(keyMatrix*world).xyz;
+        scanDepth=-world.y+.18*(world.x-570.)+.32*world.z;
         headPart=helmet;
         float w=max(.5,1.-(q.z+3500.)/distanceToModel);
         gl_Position=vec4(clip.xy,clip.z*w,w);
@@ -31,11 +33,11 @@ export function foundry(){
         coat=paint; edges=edge; kind=finish;
       }`,
     fragmentShader:`
-      uniform float clay;
+      uniform float clay,sweep;
       uniform vec3 horizontal[16],vertical[16],directions[16];
       uniform sampler2D depthMap;
       varying vec3 n,coat,p,bindPoint,bindNormal;
-      varying float kind;
+      varying float kind,scanDepth;
       varying vec3 edges;
       float hash(vec3 a){
         a=fract(a*.1031);a+=dot(a,a.yzx+33.33);
@@ -196,6 +198,17 @@ export function foundry(){
               }
             }
           }else if(kind>1.5)result=c*3.;
+        }
+        // A slanted light plane crosses the posed geometry in world space.
+        // The narrow core catches bevels. A broader reflection travels behind it.
+        if(sweep>0.){
+          float h=abs(scanDepth-sweep);
+          float strip=1.-smoothstep(2.,14.,h);
+          float flare=1.-smoothstep(8.,102.,h);
+          result+=vec3(1.,.63,.18)*(strip*(.20+.65*rim+.38*metal+.3*lip)
+                   +flare*flare*(.08+.4*rim+.25*metal))*visibility;
+          if(headPart>.5&&kind>1.5&&coat.r>.4)
+             result+=vec3(2.,.8,.4)*(1.-smoothstep(0.,180.,abs(sweep-355.)));
         }
         // Soft highlight roll-off retains contour on the white ceramic.
         vec3 excess=max(vec3(0.),result-.68);

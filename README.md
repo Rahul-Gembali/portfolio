@@ -18,3 +18,9 @@ Run `python -m http.server 8000` from this folder, then open http://localhost:80
 - app.js contains the featured work, case studies, archive and milestones. To attach a certificate, redact personal identifiers, add the image to assets and set the corresponding milestone's image property, for example `image:'assets/ignite.webp'`. Until then the cards are illustrated summaries.
 - mecha/portrait.js moves a single canvas between two stages. Keep the camera at Z = 3500 in both stages, matching the projection in mecha/foundry.js. Check WebGL and the fallback independently because the fallback does not use camera Z. Check both hero and gallery on portrait and landscape screens. The bundled WebP portraits also cover startup.
 - The robot is an unofficial fan interpretation of the Strike Gundam, adapted from my Mecha Lab viewer. The character and associated designs belong to their respective rights holders. Space Grotesk, IBM Plex Mono and Three.js license files are included.
+
+## Motion
+
+Click or tap the robot to replay its power-up. The warm sweep is shaded on the animated geometry. Tilt mode takes priority over the replay hotspot. Scroll through Milestones to orbit the model. A reduced-motion preference removes the entrance effects, orbit and automatic animations.
+
+The archive scrubs a 16-frame preview sampled from my F1 Kinetic Scroll image sequence. The local WebP sheet loads as the archive approaches, unless reduced motion or data saving is enabled. Scroll in either direction, or move the pointer across the thumbnail. The full project still uses all 96 frames.

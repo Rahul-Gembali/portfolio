@@ -1,4 +1,4 @@
-import {foundry} from './foundry.js?v=12';
+import {foundry} from './foundry.js?v=13';
 import {limbs} from './limbs.js?v=12';
 import {equipment} from './equipment.js?v=12';
 export const paint={

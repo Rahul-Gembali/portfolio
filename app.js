@@ -1,6 +1,5 @@
 const $=id=>document.getElementById(id);
 const all=selector=>[...document.querySelectorAll(selector)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const small=matchMedia('(max-width:730px), (max-aspect-ratio:4/5) and (max-width:1024px)');
 const still=matchMedia('(max-height:560px), (prefers-reduced-motion:reduce)');
 const pages='https://rahul-gembali.github.io/';
@@ -138,10 +137,7 @@ function selectProject(id){
  if(img.complete&&!img.naturalWidth)selectError();
  $('projectName').textContent=p.title;$('summary').textContent=p.summary;
  $('visit').href=pages+p.repo+'/';$('visit').firstElementChild.textContent=p.cta;
- if(!reduce.matches){
-  $('feature').getAnimations().forEach(a=>a.cancel());
-  $('feature').animate([{opacity:.45,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:370,easing:'cubic-bezier(.2,.8,.25,1)'})
- }
+ document.dispatchEvent(new CustomEvent('portfolio:project',{detail:id}))
 }
 function liveProject(title,repo){
  const url=pages+repo+'/';
@@ -240,6 +236,8 @@ function syncMilestones(){
  const t=Math.max(-.14,Math.min(1.15,-rect.top/span));
  let next=-1;
  if(!still.matches){
+  const orbit=-.24*Math.cos(progress*2*Math.PI);
+  document.dispatchEvent(new CustomEvent('portfolio:orbit',{detail:orbit}));
   section.style.setProperty('--travel',progress);
   section.style.setProperty('--orbit',(progress*106-40)+'deg');
   section.style.setProperty('--approach',smooth((t+.16)/.19));

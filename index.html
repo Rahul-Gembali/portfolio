@@ -14,6 +14,7 @@
 <link rel="preload" href="assets/portrait.webp" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <link rel="stylesheet" href="showcase.css?v=2">
+<link rel="stylesheet" href="motion.css?v=4">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,7 +41,7 @@
 <div class="wrap heroMain">
 <div class="intro">
 <p class="eyebrow">Computer science student</p>
-<h1>Rahul <br>Gembali<span>.</span></h1>
+<h1><b>Rahul</b> <br><b>Gembali<span>.</span></b></h1>
 <p class="lead">I design interfaces, build games, and explore how AI agents can work together.</p>
 <div class="actions">
 <a class="btn hot" href="#work"><svg><use href="#grid"/></svg>View work</a>
@@ -48,8 +49,9 @@
 </div>
 </div>
 <div class="visual">
-<div class="stageArt" aria-hidden="true"><div class="ring"><i></i><b></b></div><div class="sun"></div><div class="cross c1"></div><div class="cross c2"></div><div class="cross c3"></div><div class="ruler"></div></div>
+<div class="stageArt" aria-hidden="true"><div class="dial"></div><div class="ring"><i></i><b></b></div><div class="sun"></div><div class="cross c1"></div><div class="cross c2"></div><div class="cross c3"></div><div class="ruler"></div><div class="wake"></div><div class="embers"></div></div>
 <div id="portrait"><img alt="" src="assets/portrait.webp" class="poster" fetchpriority="high"><canvas id="scene" aria-label="Mecha Lab, an interactive 3D model that follows your pointer or phone tilt."></canvas></div>
+<button type="button" id="ignite" aria-label="Replay robot power-up" title="Replay power-up"></button>
 </div>
 </div>
 <div class="wrap heroFoot">
@@ -102,6 +104,7 @@
 <section id="recognition"><div class="gallery">
 <h2>Milestones<span>.</span></h2>
 <div class="galleryArt" aria-hidden="true"><i></i></div>
+<div class="wake" aria-hidden="true"></div><div class="embers" aria-hidden="true"></div>
 <div class="floor" aria-hidden="true"></div>
 <div id="return"><img src="assets/standing.webp" alt="" class="poster" fetchpriority="low"></div>
 <div id="decks"></div>
@@ -120,6 +123,7 @@
 </div></footer>
 </main>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="dialogInside"><div class="dialogBar"><h2 id="detailTitle"></h2><button class="round" id="dismiss" aria-label="Close" autofocus><svg><use href="#close"/></svg></button></div><div id="detailBody"></div></div></dialog>
-<script type="module" src="app.js?v=3"></script>
-<script type="module" src="mecha/portrait.js?v=2"></script>
+<script type="module" src="app.js?v=4"></script>
+<script type="module" src="motion.js?v=4"></script>
+<script type="module" src="mecha/portrait.js?v=4"></script>
 </body></html>

@@ -1,7 +1,7 @@
 // Adapted from the original Mecha Lab viewer. One rig moves between both stages.
 import {tiltControls} from './tilt.js';
 import * as T from './three.js';
-import {buildSuit} from './armor.js?v=12';
+import {buildSuit} from './armor.js?v=13';
 import {bake} from './occlusion.js?v=12';
 const el=id=>document.getElementById(id);
 const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
@@ -12,6 +12,21 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const touch=matchMedia('(pointer: coarse)').matches;
 let tracking=true,elapsed=0,angle=-.35,bankWeight=0,gallery=false;
 let scene,cam,rig,renderer;
+let ignition=0,raise=0,orbit=0,turntable=0;
+function ignite(){
+  if(!tracking||reduced.matches||paused)return;
+  ignition=0;dirty=true;wake();
+  document.dispatchEvent(new CustomEvent('portfolio:ignite',{detail:gallery}))
+}
+function power(dt){
+  if(reduced.matches||!tracking){ignition=1;turntable=0}
+  else {
+    ignition=Math.min(1,ignition+dt/(gallery?1.36:1.16));
+    turntable=lerp(turntable, gallery&&!tilt.enabled ? orbit : 0,1-exp(-7*dt))
+  }
+  raise=ignition>=1||tilt.enabled?0:sin(ignition*Math.PI*2)*(1-ignition)**2;
+  rig.uniforms.sweep.value=ignition>=1?-1000:ignition*(gallery?2320:1390);
+}
 // Work in the suit's rest frame, before the turntable rotates it.
 // Align the two rigid links independently so the shin doesn't inherit
 // the full heel pitch and the thigh continues to point into its socket.
@@ -95,7 +110,7 @@ function look(head,breath){
   const yaw=(gallery?0:-.105)+.54*turn+scan+.085*(eyes.x-neck.x)*steering*(1-turn*turn);
   const pitch=(gallery?0:.055)-up*(up>0 ? .304 : .216)+.017*breath+.032*Math.abs(turn);
   const bank=-.07*turn+.045*moving*steering+(idle ? .011*sin(elapsed*1.27):0);
-  head.rotation.set(pitch,yaw,bank,'YXZ');
+  head.rotation.set(pitch+raise*.25,yaw-raise*.16,bank,'YXZ');
   // Rotate around the socket inside the helmet, allowing the neck to
   // extend on down-look so the chin clears the collar.
   pivot.set(0,35,-14).multiply(head.scale).applyQuaternion(head.quaternion);
@@ -116,7 +131,7 @@ function look(head,breath){
 function pose(){
   const {base,pelvis,waist,thorax,head,shield,rifle}=rig;
   const profile=Math.abs(sin(angle));
-  base.rotation.set(.006*profile,angle,0,'XYZ');
+  base.rotation.set(.006*profile,angle+turntable,0,'XYZ');
   const breath=tracking&&!reduced.matches?sin(elapsed*1.45):0,lift=tracking&&!reduced.matches?sin(elapsed*1.45-.5):0;
   // Resolve motion across the full orbit. Reverse steering when viewing
   // the back, so the suit follows the same screen-space target.
@@ -132,12 +147,12 @@ function pose(){
   // Lean with gravity through the waist, leaving the feet planted.
   waist.rotation.set(-y*.06+forward*.045,x*.125,-lateral*(.05+.063*bankWeight),'YXZ');
   thorax.rotation.set(-y*.079+breath*.008+forward*.037*bankWeight,x*.166,-x*.053-lateral*.041*bankWeight,'YXZ');
-  thorax.position.y=135+breath*4+9*y;
+  thorax.position.y=135+breath*4+9*y-11*raise;
   look(head,breath);
   for(const s of [-1,1]){
     const side=s*x,shoulder=rig['arm'+s],elbow=rig['elbow'+s];
     stance(s,lateral,forward,y,reach);
-    shoulder.position.set(s*(218+9*x*x),163-17*side+9*y,-side*21-52);
+    shoulder.position.set(s*(218+9*x*x+raise*24),163-17*side+9*y+raise*18,-side*21-52);
     // Open the elbows as the knees bend so the equipment clears the shins.
     const clearance=Math.max(0,-y)*(s<0 ? .155+.04*x : .04);
     shoulder.rotation.set(.095*side-.12*y,-.145*x,
@@ -232,6 +247,7 @@ function frame(t){
   if(tracking&&!reduced.matches)elapsed+=dt;
   const steering=tracking&&tilt.active;
   if(steering)tilt.apply(aim,dt);
+  power(dt);
   bankWeight=lerp(bankWeight,steering?1:0,1-exp(-10*dt));
   damp(eyes,aim,34,dt);followHead(dt);damp(body,aim,8.7,dt);damp(gear,aim,6.5,dt);
   if(rig.uniforms.quick){
@@ -272,10 +288,15 @@ function init(){
     software=true;renderer=softwareRenderer(canvas,rig)
   }
   tilt=tiltControls({onReset:reset,onEnable(){tracking=true;updateHint();wake()}});
+  el('ignite').onclick=ignite;
+  document.addEventListener('portfolio:orbit',e=>{
+    orbit=e.detail;
+    if(gallery&&tracking&&!reduced.matches){dirty=true;wake()}
+  });
   toggle.onclick=()=>{
     tracking=!tracking;
     if(!tracking&&tilt.enabled)tilt.stop();
-    updateHint();reset()
+    updateHint();reset();if(tracking)ignite()
   };
   const present=new Set();
   const io=new IntersectionObserver(entries=>{
@@ -289,7 +310,8 @@ function init(){
       canvas.parentElement.classList.remove('drawn');
       gallery=next;
       (gallery?vault:hero).append(canvas);
-      angle=gallery?0:-.35;resize();reset()
+      angle=gallery?0:-.35;turntable=0;resize();reset();
+      if(gallery)ignite();else ignition=1
     }
     dirty=true;wake()
   });
@@ -312,7 +334,7 @@ function init(){
   reduced.addEventListener('change',reset);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();document.body.classList.remove('ready');paused=true});
   canvas.addEventListener('webglcontextrestored',()=>{paused=false;first=true;dirty=true;wake()});
-  resize();updateHint();wake();
+  resize();updateHint();ignite();wake();
 }
 import {softwareRenderer} from './software.js';
 try{init()}catch(e){console.error(e);document.body.classList.add('static')}
