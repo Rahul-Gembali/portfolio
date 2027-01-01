@@ -1733,6 +1733,13 @@ body:has(dialog[open]) #fullscreenDock{visibility:hidden}
  @keyframes choice-arrow{0%{scale:.5;translate:-7px 0;opacity:0}48%{scale:1.2;translate:3px 0;opacity:1}75%{scale:.94;translate:-1px 0}100%{scale:1;translate:0 0;opacity:1}}
 }
 
+/* Real links expose the full project write-ups without depending on the modal. */
+#work .study-links{margin-top:clamp(20px,3vw,34px);padding-top:18px;border-top:1px solid currentColor}
+#work .study-links h3{font-size:13px;letter-spacing:.08em;margin:0 0 10px;font-weight:600}
+#work .study-links ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+#work .study-links a{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-decoration:none;padding:7px 11px;color:inherit;border:1px solid currentColor;border-radius:3px}
+#work .study-links a:hover,#work .study-links a:focus-visible{text-decoration:underline}
+
 /* shared/boot.css */
 #robotBoot{display:none}
 html.robot-boot{overflow:hidden;scrollbar-gutter:stable}

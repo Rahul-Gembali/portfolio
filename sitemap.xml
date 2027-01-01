@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://rahul-gembali.vercel.app/</loc>
-  </url>
+  <url><loc>https://rahul-gembali.vercel.app/</loc></url>
+  <url><loc>https://rahul-gembali.vercel.app/projects/ananta-arcade/</loc></url>
+  <url><loc>https://rahul-gembali.vercel.app/projects/kestrel/</loc></url>
+  <url><loc>https://rahul-gembali.vercel.app/projects/campusquiz/</loc></url>
+  <url><loc>https://rahul-gembali.vercel.app/projects/mecha-lab/</loc></url>
+  <url><loc>https://rahul-gembali.vercel.app/projects/f1-kinetic-scroll/</loc></url>
 </urlset>

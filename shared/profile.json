@@ -1,0 +1,18 @@
+{
+  "@type": "Person",
+  "@id": "https://rahul-gembali.vercel.app/#person",
+  "name": "Rahul Gembali",
+  "alternateName": "Gembali Rahul",
+  "url": "https://rahul-gembali.vercel.app/",
+  "description": "First-year BTech Computer Science and Engineering student at Avanthi Institute of Engineering and Technology, interested in AI orchestration, agentic AI, UI/UX design, interactive web development and browser games.",
+  "jobTitle": "Computer Science and Engineering student",
+  "affiliation": {
+    "@type": "EducationalOrganization",
+    "name": "Avanthi Institute of Engineering and Technology"
+  },
+  "sameAs": [
+    "https://github.com/Rahul-Gembali",
+    "https://in.linkedin.com/in/rahul-gembali/"
+  ],
+  "knowsAbout": ["AI-assisted development", "AI orchestration", "UI/UX design", "Three.js", "Browser game development"]
+}

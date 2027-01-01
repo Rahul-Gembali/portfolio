@@ -1,0 +1,137 @@
+[
+  {
+    "slug": "ananta-arcade",
+    "title": "Ananta Arcade",
+    "subtitle": "An open-world driving game built for the browser",
+    "summary": "An Indian-inspired city, long-distance roads and a garage of cars: a browser-based driving experiment that brings exploration, vehicle handling and scene design together.",
+    "repo": "ananta-arcade",
+    "cta": "Play Ananta Arcade",
+    "tech": "Three.js · WebGL · WebGPU",
+    "image": "ananta.webp",
+    "alt": "An orange car on a boulevard in Ananta City",
+    "sections": [
+      [
+        "Designing a place worth driving through",
+        "I wanted to move beyond a small racing track. The city uses visual references to Indian architecture, including Charminar and the Konark Sun Temple, alongside everyday traffic such as auto-rickshaws. The routes extend into coastal, mountain and snowy landscapes. It is an imagined city rather than a reconstruction of a real place."
+      ],
+      [
+        "Making the journey feel continuous",
+        "The driving experience needed more than attractive scenery. I iterated on steering response, tyre grip and collision behaviour with AI-assisted development, while keeping a consistent sense of distance and vehicle state across the city-to-highway transition. The browser is both the distribution platform and a constraint: the visual ambition has to coexist with responsive controls."
+      ],
+      [
+        "Explore the game",
+        "Start in the garage, choose a car, and drive into Ananta City. Follow the Outer Ring Road or try the Grand Tour. This is an evolving game prototype rather than a finished commercial driving simulator."
+      ]
+    ],
+    "width": 800,
+    "height": 490
+  },
+  {
+    "slug": "kestrel",
+    "title": "Kestrel",
+    "subtitle": "Multi-objective drone fleet mission planning simulator",
+    "summary": "A virtual flood-response mission planner that helps you see how routes and assignments change when tasks, priorities, energy reserves and flight constraints change.",
+    "repo": "drone-fleet-simulator",
+    "cta": "Run Kestrel",
+    "tech": "React · TypeScript · Three.js",
+    "image": "kestrel.webp",
+    "alt": "Aerial map of a simulated flood response with drone routes and assigned sites",
+    "sections": [
+      [
+        "From a 25-hour hackathon to a 3D simulator",
+        "Kestrel began as my IGNITE hackathon project at Raghu Engineering College in 2026. Our team presented the simulation in the final evaluation, and I received a Certificate of Achievement. The flood-response scenario uses four virtual drones to make competing mission demands visible without requiring real hardware."
+      ],
+      [
+        "Showing the trade-offs behind a plan",
+        "The simulator compares a nearest-task baseline with a planning approach that considers task urgency, sensor requirements, battery reserves and separation. Instead of only showing a final map, the interface makes the changes observable: routes shift, earlier routes remain as a visual reference, and mission scores help compare the decisions. The interactive 3D terrain is a later iteration of the original map."
+      ],
+      [
+        "Test a changing mission",
+        "Open the Highwater scenario and change a task's priority. Replan the fleet and compare the resulting paths and scores. Kestrel is an educational simulation, not software validated for deploying or controlling real drones."
+      ]
+    ],
+    "width": 1180,
+    "height": 770
+  },
+  {
+    "slug": "campusquiz",
+    "title": "CampusQuiz",
+    "subtitle": "A student and faculty quiz platform prototype",
+    "summary": "A college-focused interface for practice tests, assessment creation and reviewing results, with an optional AI-assisted question workflow.",
+    "repo": "CampusQuiz-Next",
+    "cta": "Explore CampusQuiz",
+    "tech": "JavaScript · IndexedDB · Gemini / OpenRouter",
+    "image": "campus.webp",
+    "alt": "CampusQuiz student sign-in and campus photograph",
+    "sections": [
+      [
+        "Two different sides of an assessment",
+        "I designed separate experiences for students and faculty. Students need a clear way to find practice tests, answer questions and revisit earlier attempts. Teachers need tools to prepare question banks and organize exams. The design separates these workflows rather than presenting both roles with the same busy interface."
+      ],
+      [
+        "Keeping the demo approachable",
+        "Optional AI setup is broken into three choices: provider, API key and model ID. The browser-based preview uses IndexedDB for demo records, so visitors can explore it without connecting an AI provider. That lets the quiz experience stand on its own while an AI-assisted authoring workflow remains optional."
+      ],
+      [
+        "Try the prototype",
+        "Explore the student side or switch to Faculty and open the demo to look at the exam builder. This is an independent prototype, not an official production service for my college. Use fictional records and do not enter private student information."
+      ]
+    ],
+    "width": 1360,
+    "height": 850
+  },
+  {
+    "slug": "mecha-lab",
+    "title": "Mecha Lab",
+    "subtitle": "An interactive Three.js robot viewer",
+    "summary": "A 3D robot interaction experiment that follows a cursor on desktop and responds to device tilt on supported mobile browsers. It evolved into the interactive centerpiece of my portfolio.",
+    "repo": "strike-x105",
+    "cta": "Open Mecha Lab",
+    "tech": "Three.js · WebGL · Device orientation",
+    "image": "portrait.webp",
+    "alt": "Red, blue and white robot rendered in the portfolio's 3D viewer",
+    "sections": [
+      [
+        "Beyond a flat reference",
+        "This experiment began with a front-view robot reference, but the side views quickly exposed the limitations of projecting a single image onto thick shapes. I refined the mesh geometry, profile proportions and articulated parts so the model could be viewed in three dimensions. I also balanced painted and metallic surfaces instead of giving every component one material finish."
+      ],
+      [
+        "An interaction that moves through the whole body",
+        "The eyes and head follow the input, but motion also reaches the shoulders, hips and legs. On mobile, the device-orientation controls provide a second way to interact with the pose. Tilt mode takes priority over cursor movement, so the two control sources do not fight each other."
+      ],
+      [
+        "Bringing the robot into the portfolio",
+        "The hero and the Vault reuse a single robot renderer instead of keeping two WebGL scenes active. The geometry optimization indexes exactly repeated vertices rather than reducing the visible triangle count. The full viewer is available separately for exploring the model. Mobile tilt depends on browser and sensor permission support."
+      ]
+    ],
+    "width": 1596,
+    "height": 1482
+  },
+  {
+    "slug": "f1-kinetic-scroll",
+    "title": "F1 Kinetic Scroll",
+    "subtitle": "A scroll-controlled exploded-view motion experiment",
+    "summary": "An assembled-to-exploded race-car animation built from an AI-generated image sequence, controlled directly by the position of the scrollbar.",
+    "repo": "f1-kinetic-scroll",
+    "cta": "Try the scroll experiment",
+    "tech": "Canvas · Image sequences · Scroll animation",
+    "image": "f1.webp",
+    "alt": "Race-car exploded-view kinetic scroll experiment",
+    "sections": [
+      [
+        "Building the illusion of depth",
+        "Rather than trying to model an entire race car in 3D, I generated a view of an assembled car and a second view with its components separated vertically. The goal was a transition that suggested the parts were moving apart while maintaining their visual correspondence."
+      ],
+      [
+        "Turning video into an interaction",
+        "I connected the two images with video generation, split that transition into 96 frames and mapped the current scroll position to the frame displayed on a canvas. This allows visitors to scrub the animation backward or forward rather than waiting for an ordinary video to play."
+      ],
+      [
+        "What the technique can and cannot do",
+        "This is a frame-based motion design experiment, not a real-time 3D scene or a technically accurate automotive assembly guide. The video-generation model can introduce visual inconsistencies between frames. The project explores how a simple browser interaction can turn limited generated media into a cinematic experience."
+      ]
+    ],
+    "width": 940,
+    "height": 529
+  }
+]

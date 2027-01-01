@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# ChatGPT web search: allow public pages to be discovered.
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://rahul-gembali.vercel.app/sitemap.xml

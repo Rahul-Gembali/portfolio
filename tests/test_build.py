@@ -1,6 +1,7 @@
 """Source/assembly checks; no browser or third-party Python packages required."""
 import importlib.util
 import json
+import re
 from pathlib import Path
 import unittest
 from html.parser import HTMLParser
@@ -49,11 +50,46 @@ class BuildTests(unittest.TestCase):
         self.assertIn('name="google-site-verification"', head)
         urls = ElementTree.parse(ROOT/'sitemap.xml').findall(
             '{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-        self.assertEqual([url.text for url in urls], [home])
+        projects = json.loads((ROOT/'projects/data.json').read_text())
+        self.assertEqual([url.text for url in urls], [home]+[home+'projects/'+p['slug']+'/' for p in projects])
+        self.assertEqual(len(urls), len(set(u.text for u in urls)))
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head).group(1))['@graph']
+        person = next(item for item in graph if item['@type'] == 'Person')
+        self.assertEqual(person['url'], home)
+        self.assertEqual(person['name'], 'Rahul Gembali')
+        self.assertIn('https://in.linkedin.com/in/rahul-gembali/', person['sameAs'])
+        self.assertIn('https://github.com/Rahul-Gembali', person['sameAs'])
+        self.assertTrue(any(item['@type'] == 'ProfilePage' and item['mainEntity']['@id'] == person['@id'] for item in graph))
         robots = (ROOT/'robots.txt').read_text()
         self.assertIn('User-agent: *\nAllow: /', robots)
         self.assertIn(f'Sitemap: {home}sitemap.xml', robots)
         self.assertNotIn('Disallow:', robots)
+        self.assertIn('User-agent: OAI-SearchBot\nAllow: /', robots)
+
+    def test_case_studies(self):
+        files = builder.assemble()
+        projects = json.loads((ROOT/'projects/data.json').read_text())
+        titles = set()
+        for project in projects:
+            with self.subTest(project=project['slug']):
+                slug = project['slug']
+                page = files[f'projects/{slug}/index.html']
+                self.assertIn(f'href="projects/{slug}/"', files['index.html'])
+                canonical = f'https://rahul-gembali.vercel.app/projects/{slug}/'
+                self.assertIn(f'<link rel="canonical" href="{canonical}">', page)
+                self.assertIn(f'<h1>{project["title"]}</h1>', page)
+                self.assertIn(f'src="../../assets/{project["image"]}"', page)
+                self.assertTrue((ROOT/'assets'/project['image']).is_file())
+                self.assertNotIn('noindex', page)
+                self.assertNotIn('type="module"', page)
+                schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page).group(1))
+                self.assertEqual(schema['@graph'][1]['author']['@id'], 'https://rahul-gembali.vercel.app/#person')
+                title = re.search(r'<title>(.*?)</title>', page).group(1)
+                self.assertNotIn(title, titles)
+                titles.add(title)
+                for related in projects:
+                    if slug != related['slug']:
+                        self.assertIn(f'href="../{related["slug"]}/"', page)
 
     def test_social_preview(self):
         head = builder.assemble()['index.html'].split('</head>', 1)[0]

@@ -1,5 +1,7 @@
 # Rahul Gembali
 
+**Live portfolio:** https://rahul-gembali.vercel.app/
+
 [Open the portfolio](https://rahul-gembali.github.io/portfolio/) · [Explore Mecha Lab](https://rahul-gembali.github.io/strike-x105/)
 
 A student portfolio for games, interfaces and experiments in creative development. This is a standalone static project. It ships the Three.js model, fonts and previews locally. The separate Mecha Lab site is only needed for the full viewer link and its archive demo.
