@@ -55,6 +55,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f'Sitemap: {home}sitemap.xml', robots)
         self.assertNotIn('Disallow:', robots)
 
+    def test_social_preview(self):
+        head = builder.assemble()['index.html'].split('</head>', 1)[0]
+        url = 'https://rahul-gembali.vercel.app/assets/social-preview.jpg'
+        self.assertIn(f'<meta property="og:image" content="{url}">', head)
+        self.assertIn(f'<meta name="twitter:image" content="{url}">', head)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', head)
+        self.assertIn('<meta property="og:image:width" content="1200">', head)
+        self.assertIn('<meta property="og:image:height" content="630">', head)
+        jpg = (ROOT/'assets/social-preview.jpg').read_bytes()
+        self.assertTrue(jpg.startswith(b'\xff\xd8') and jpg.endswith(b'\xff\xd9'))
+
     def test_resume_and_boot(self):
         html = builder.assemble()['index.html']
         self.assertIn('id="robotBoot"', html)

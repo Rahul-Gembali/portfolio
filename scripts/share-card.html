@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Rahul Gembali social preview artwork</title>
+<style>
+@font-face{font-family:Space;src:url('../fonts/space.woff2') format('woff2');font-weight:300 700}
+@font-face{font-family:Plex;src:url('../fonts/mono.woff2') format('woff2');font-weight:600}
+*{box-sizing:border-box}html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:Space,Arial,sans-serif;color:#f3f3ef;background:#101216}
+.card{width:1200px;height:630px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 40%,#292c32,#101216 63%);}
+.card:after{content:"";position:absolute;inset:18px;border:1px solid #ffffff16;pointer-events:none;z-index:4}
+.field{position:absolute;inset:0 0 0 43%;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse at 63% 50%,#000 10%,transparent 75%)}
+.ring{position:absolute;left:644px;top:38px;width:496px;height:496px;border:1px solid #d9b4565e;border-radius:50%}
+.ring:before{content:"";position:absolute;inset:12px;border:1px dashed #eac26655;border-radius:50%}
+.ring:after{content:"";position:absolute;inset:-15px;border:1px solid #eac26622;border-radius:50%}
+.sun{position:absolute;left:680px;top:74px;width:424px;height:424px;background:linear-gradient(153deg,#ffe45c,#ffc400 49%,#d88e08);border-radius:50%;box-shadow:0 0 75px #f5b80022}
+.robot{position:absolute;left:562px;top:1px;width:676px;height:628px;object-fit:contain;filter:contrast(1.06) saturate(.96) drop-shadow(9px 13px 18px #0007);mask-image:linear-gradient(#000 0 73%,#000d 85%,transparent 99%)}
+.cross{position:absolute;color:#f0d78b85;font:28px Plex,monospace;font-weight:600;line-height:1;z-index:1}
+.cross.a{top:80px;left:596px}.cross.b{top:492px;left:1152px}
+.copy{position:absolute;left:70px;top:57px;width:540px;z-index:5}
+.brand{display:block;width:63px;height:auto;margin-bottom:43px}
+.eyebrow{font:600 15px Plex,monospace;color:#ffca22;text-transform:uppercase;letter-spacing:2px;display:flex;gap:12px;align-items:center;margin:0 0 18px}
+.eyebrow:before{content:"";width:32px;height:1px;background:#ffc400}
+h1{font-size:94px;font-weight:700;line-height:.90;letter-spacing:-.075em;margin:0 0 25px;color:#f4f4ef}
+h1 span{color:#ffc400}
+.lead{font-size:25px;line-height:1.35;letter-spacing:-.025em;color:#c5c8cd;max-width:470px;margin:0}
+.domain{position:absolute;left:72px;bottom:61px;z-index:5;display:flex;align-items:center;gap:10px;font:600 17px Plex,monospace;color:#ffc400;letter-spacing:.3px}
+.domain:before{content:"";width:8px;height:8px;border-radius:50%;background:#ffc400}
+</style>
+</head>
+<body><main class="card">
+<div class="field"></div><div class="ring"></div><div class="sun"></div><span class="cross a">+</span><span class="cross b">+</span>
+<img class="robot" src="../assets/portrait.webp" alt="Interactive 3D mecha">
+<div class="copy"><img class="brand" src="../brand.svg" alt="RG"><p class="eyebrow">Computer science student</p><h1>Rahul<br>Gembali<span>.</span></h1><p class="lead">Interactive 3D, creative development<br>&amp; AI-assisted design.</p></div>
+<div class="domain">rahul-gembali.vercel.app</div>
+</main></body></html>
