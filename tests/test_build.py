@@ -1,0 +1,77 @@
+"""Source/assembly checks; no browser or third-party Python packages required."""
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+from html.parser import HTMLParser
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('builder', ROOT/'scripts/build.py')
+builder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(builder)
+
+
+class Markup(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids = []
+        self.anchors = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.append(attrs['id'])
+        if tag == 'a' and attrs.get('href','').startswith('#'):
+            self.anchors.append(attrs['href'][1:])
+
+
+class BuildTests(unittest.TestCase):
+    def config(self):
+        return json.loads((ROOT/'site.config.json').read_text())
+
+    def check_markup(self, html):
+        m = Markup(html)
+        self.assertEqual(len(m.ids), len(set(m.ids)), 'Duplicate DOM IDs')
+        self.assertEqual(set(m.anchors) - set(m.ids), set(), 'Broken internal links')
+
+    def test_generated_files_current(self):
+        for path, contents in builder.assemble().items():
+            self.assertEqual((ROOT/path).read_text(), contents, f'{path} is stale')
+        self.check_markup(builder.assemble()['index.html'])
+
+    def test_disable_each_section(self):
+        for i, original in enumerate(self.config()['sections']):
+            with self.subTest(section=original['name']):
+                config = self.config()
+                config['sections'][i]['enabled'] = False
+                out = builder.assemble(config)
+                m = Markup(out['index.html'])
+                self.assertNotIn(original['anchor'], m.ids)
+                self.assertNotIn(f"./sections/{original['name']}/", out['app.js'])
+                self.check_markup(out['index.html'])
+                self.assertEqual(m.ids.count('scene'), 1)
+
+    def test_each_section_alone(self):
+        config = self.config()
+        for item in config['sections']:
+            with self.subTest(section=item['name']):
+                config = self.config()
+                for option in config['sections']:
+                    option['enabled'] = option['name'] == item['name']
+                out = builder.assemble(config)
+                self.check_markup(out['index.html'])
+                self.assertEqual(Markup(out['index.html']).ids.count('scene'), int(item['name'] in ('hero','milestones')))
+
+    def test_reorder(self):
+        config = self.config()
+        config['sections'].reverse()
+        out = builder.assemble(config)
+        markup = Markup(out['index.html'])
+        anchors = [s['anchor'] for s in config['sections']]
+        self.assertEqual([x for x in markup.ids if x in anchors], anchors)
+        self.assertEqual(out['site.css'], builder.assemble()['site.css'])
+
+
+if __name__ == '__main__':
+    unittest.main()

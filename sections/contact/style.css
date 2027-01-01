@@ -1,0 +1,72 @@
+/* Source styles. Cascade slots preserve the original rule order; see CODEMAP.md. */
+
+/* @slot 350 */
+footer{padding-top:clamp(76px,9vw,160px)}
+footer h2{font-size:clamp(5rem,13.4vw,16rem);margin-block:28px;letter-spacing:-.09em;margin-left:-.05em}
+.email{font-size:clamp(1.18rem,2.34vw,3rem);letter-spacing:-.045em;overflow-wrap:anywhere}
+.contactLine{gap:15px;position:relative}
+#feedback{position:absolute;top:105%;color:var(--gold)}
+.end{margin-top:clamp(60px,8vw,140px);padding:38px 0;border-top:1px solid var(--line);gap:34px}
+.end a:last-child{margin-left:auto}
+
+/* @slot 670 */
+@media(max-width:730px),(max-aspect-ratio:4/5) and (max-width:1024px){
+.end{padding-block:30px;gap:20px}
+}
+@media(max-width:730px),(max-aspect-ratio:4/5) and (max-width:1024px){
+.end a{font-size:.94rem}
+}
+
+/* @slot 690 */
+@media(max-width:730px),(max-aspect-ratio:4/5) and (max-width:1024px){
+.contactLine{gap:10px}
+}
+
+/* @slot 720 */
+@media(max-width:570px){
+.end img{width:37px}
+}
+@media(max-width:570px){
+.end{gap:16px}
+}
+
+/* @slot 760 */
+@media(max-width:380px){
+.end{gap:10px}
+}
+@media(max-width:380px){
+.end a{font-size:.87rem}
+}
+
+/* @slot 800 */
+@media(max-width:380px){
+.email{font-size:1.05rem}
+}
+
+/* @slot 910 */
+@media(max-width:345px){
+.contactLine{gap:6px}
+}
+@media(max-width:345px){
+.email{font-size:1rem}
+}
+
+/* @slot 1350 */
+@media(prefers-reduced-motion:no-preference){
+.end img{transition:transform .46s}
+}
+@media(prefers-reduced-motion:no-preference){
+.end:hover img{transform:rotate(-7deg) scale(1.09)}
+}
+@media(prefers-reduced-motion:no-preference){
+footer{isolation:isolate;position:relative;overflow:hidden}
+}
+@media(prefers-reduced-motion:no-preference){
+footer:before{content:'';position:absolute;z-index:-1;right:-24vw;bottom:-31vw;width:63vw;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle closest-side,transparent 0 calc(9% - 1px),#ffc40029 calc(9% - 1px) 9%);mask-image:linear-gradient(to left,black,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+footer.onscreen:before{animation:outro 1.55s cubic-bezier(.18,.85,.23,1) both}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes outro{from{scale:.68;opacity:0}to{scale:1;opacity:1}}
+}

@@ -1,0 +1,38 @@
+/* Source styles. Cascade slots preserve the original rule order; see CODEMAP.md. */
+
+/* @slot 280 */
+.timeline{border-left:1px solid var(--line)}
+.timeline article{position:relative;padding:0 0 55px 40px}
+.timeline article:last-child{padding-bottom:0}
+.timeline article:before{content:"";position:absolute;left:-5px;top:5px;border-radius:50%;width:9px;height:9px;background:var(--gold);box-shadow:0 0 0 5px var(--bg)}
+
+/* @slot 300 */
+.timeline h3{margin:15px 0}
+
+/* @slot 510 */
+@media(max-width:880px){
+.journeyGrid br{display:none}
+}
+@media(max-width:880px){
+.journeyGrid br:after{content:" "}
+}
+@media(max-width:880px){
+.timeline article{padding-left:26px}
+}
+
+/* @slot 1000 */
+#journey{background:linear-gradient(#15181d,#101216)}
+
+/* @slot 1260 */
+@media(prefers-reduced-motion:no-preference){
+.timeline{position:relative}
+}
+@media(prefers-reduced-motion:no-preference){
+.timeline:before{position:absolute;content:'';left:-1px;inset-block:0;width:1px;background:linear-gradient(var(--gold) 88%,transparent);transform:scaleY(var(--read,0));transform-origin:top}
+}
+@media(prefers-reduced-motion:no-preference){
+.timeline article:before{transition:scale .38s,background .38s,box-shadow .38s;background:#767a82}
+}
+@media(prefers-reduced-motion:no-preference){
+.timeline article.reached:before{scale:1.26;background:var(--gold);box-shadow:0 0 0 4px #ffc4001c,0 0 18px #ffc40077}
+}

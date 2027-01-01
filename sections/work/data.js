@@ -1,0 +1,14 @@
+export const work={
+ ananta:{title:'Ananta Arcade',repo:'ananta-arcade',cta:'Play game',category:'Driving game',tech:'Three.js · WebGL · WebGPU',alt:'An orange car on a boulevard in Ananta City',summary:'Drive from an Indian-inspired city to a coastal road, through the mountains and up to a snow pass.',story:[
+ ['A city I wanted to drive through','I wanted a drive that felt familiar, with auto-rickshaws in traffic and Indian architecture along the route. Ananta City puts interpretations of Charminar and the Konark Sun Temple on the same boulevard.'],
+ ['Finding the right feel','I used AI-assisted prototyping to iterate on steering, tyre grip and collision response. I kept returning to the transition from city streets to an open highway. The car, its damage and the trip distance all travel with you.'],
+ ['Try it','Pick a car and leave the garage. Follow the signs to the Outer Ring Road or choose Grand Tour to drive from the coast to a snow pass.']]},
+ kestrel:{title:'Kestrel',repo:'drone-fleet-simulator',cta:'Run simulation',category:'Mission planner',label:'Drone fleet simulator',tech:'React · TypeScript · Three.js',alt:'Aerial map of a simulated flood response with drone routes and assigned sites',summary:'Replan a drone fleet’s flood survey as priorities change, routes close and batteries run low.',story:[
+ ['A 25-hour brief','For IGNITE, I worked on a simulation of four drones surveying a flooded area. I wanted judges to see why a route changed, which drone took over, and what the change cost.'],
+ ['Making the decision visible','The planner compares a straightforward nearest-task approach with routes that account for sensor requirements, urgency, battery reserves and separation. Old routes fade behind new ones so a handoff is easy to spot.'],
+ ['Try it','Open the Highwater scenario, raise a task’s priority and replan the fleet. Compare the new flight paths and mission scores. The 3D terrain is a later iteration of the original map.']]},
+ campus:{title:'CampusQuiz',repo:'CampusQuiz-Next',cta:'Try demo',category:'Education',label:'Education platform',embed:false,tech:'JavaScript · IndexedDB · Gemini / OpenRouter',alt:'CampusQuiz student sign-in and campus photograph',summary:'Create a quiz as a teacher, then switch to a student’s view to take it and review your results.',story:[
+ ['Two sides of a classroom','I designed separate paths for students and faculty. Students can take practice tests and revisit earlier attempts. Faculty can build question banks and review exams.'],
+ ['Keeping setup small','I broke the optional AI setup into three choices, the provider, the API key and the model. The preview stores demo records in the browser and can be explored without connecting an AI account.'],
+ ['Try it','Select Try demo to see the student experience, or Faculty and Open demo to explore the exam builder. This is an independent prototype. Use fictional data only.']]}
+};

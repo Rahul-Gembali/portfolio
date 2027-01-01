@@ -1,0 +1,39 @@
+{
+  "sections": [
+    {
+      "name": "hero",
+      "anchor": "home",
+      "enabled": true
+    },
+    {
+      "name": "work",
+      "anchor": "work",
+      "enabled": true
+    },
+    {
+      "name": "archive",
+      "anchor": "archive",
+      "enabled": true
+    },
+    {
+      "name": "journey",
+      "anchor": "journey",
+      "enabled": true
+    },
+    {
+      "name": "milestones",
+      "anchor": "recognition",
+      "enabled": true
+    },
+    {
+      "name": "about",
+      "anchor": "about",
+      "enabled": true
+    },
+    {
+      "name": "contact",
+      "anchor": "contact",
+      "enabled": true
+    }
+  ]
+}

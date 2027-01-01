@@ -217,6 +217,7 @@ function studio(){
 
 
 const canvas=el('scene'),hero=el('portrait'),vault=el('return'),toggle=el('pause');
+if(!hero&&vault){gallery=true;angle=0}
 let previous=0,raf=0,dirty=true,first=true,tilt,visible=true,software=false,paused=false;
 function resize(){
   const stage=gallery?vault:hero;
@@ -234,6 +235,7 @@ function resize(){
 }
 function updateHint(){
   const label=tracking?'Pause tracking':'Resume tracking';
+  if(!toggle)return;
   toggle.title=label;toggle.setAttribute('aria-label',label);
   toggle.setAttribute('aria-pressed',String(!tracking));
   toggle.classList.toggle('paused',!tracking)
@@ -287,13 +289,13 @@ function init(){
   }else{
     software=true;renderer=softwareRenderer(canvas,rig)
   }
-  tilt=tiltControls({onReset:reset,onEnable(){tracking=true;updateHint();wake()}});
-  el('ignite').onclick=ignite;
+  tilt=el('tilt')?tiltControls({onReset:reset,onEnable(){tracking=true;updateHint();wake()}}):{enabled:false,active:false};
+  if(el('ignite'))el('ignite').onclick=ignite;
   document.addEventListener('portfolio:orbit',e=>{
     orbit=e.detail;
     if(gallery&&tracking&&!reduced.matches){dirty=true;wake()}
   });
-  toggle.onclick=()=>{
+  if(toggle)toggle.onclick=()=>{
     tracking=!tracking;
     if(!tracking&&tilt.enabled)tilt.stop();
     updateHint();reset();if(tracking)ignite()
@@ -315,8 +317,8 @@ function init(){
     }
     dirty=true;wake()
   });
-  io.observe(hero);io.observe(vault);
-  const ro=new ResizeObserver(()=>{resize();wake()});ro.observe(hero);ro.observe(vault);
+  [hero,vault].filter(Boolean).forEach(stage=>io.observe(stage));
+  const ro=new ResizeObserver(()=>{resize();wake()});[hero,vault].filter(Boolean).forEach(stage=>ro.observe(stage));
   function point(e){
     if(!visible||!tracking||tilt.enabled||paused||e.target.closest?.('dialog'))return;
     const box=(gallery?vault:hero).getBoundingClientRect();
@@ -337,4 +339,4 @@ function init(){
   resize();updateHint();ignite();wake();
 }
 import {softwareRenderer} from './software.js';
-try{init()}catch(e){console.error(e);document.body.classList.add('static')}
+try{if(canvas)init()}catch(e){console.error(e);document.body.classList.add('static')}

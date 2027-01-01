@@ -1,0 +1,4 @@
+/* New project counts can wrap on small screens without changing the default three. */
+@media(max-width:880px){
+ #work:not([data-feature-count="3"]) .choices{flex-wrap:wrap;justify-content:flex-start;gap:14px}
+}

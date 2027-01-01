@@ -1,0 +1,5 @@
+export const milestones=[
+ {art:0,title:'IGNITE 2026',label:'Hackathon',stamp:'Certificate of Achievement',paper:'#ffc400',subtitle:'Kestrel · Drone fleet simulator',details:'My team reached the final evaluation at IGNITE with a flood-response simulator. I received a Certificate of Achievement for the project.',projectRepo:'drone-fleet-simulator',projectCta:'Explore Kestrel'},
+ {art:1,title:'Visakhapatnam City Police',label:'Internship',stamp:'On-site · 2026',paper:'#e9e8dc',glow:'#f0e4c5',subtitle:'Cyber Cell · One month',details:'Before starting college, I spent a month at the Cyber Cell in Yendada and the Commissioner’s Office. I helped visitors prepare written complaints and saw how the department handles requests from the public.'},
+ {art:2,title:'Space settlement',label:'NSS',stamp:'School project',paper:'#9ebdff',subtitle:'National Space Society · Eighth grade',details:'In eighth grade, my team imagined a settlement in space near a Lagrange point. It was a theoretical group project and one of my earliest experiences turning a big idea into a proposal.'}
+];

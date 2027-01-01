@@ -6,18 +6,28 @@ A student portfolio for games, interfaces and experiments in creative developmen
 
 ## Run or publish
 
-Run `python -m http.server 8000` from this folder, then open http://localhost:8000. No build, API keys or database are needed. GitHub Pages publishes from the root of `main`. A secure origin is necessary to use the phone sensors.
+Run `python -m http.server 8000` from this folder, then open http://localhost:8000. The published files are ready to serve; no runtime build, API keys or database are needed. After editing source files, run the dependency-free Python builder. GitHub Pages publishes from the root of `main`. A secure origin is necessary to use the phone sensors.
 
 - Move the cursor or drag on the robot. On a phone, press Tilt while holding the device comfortably. The target button resets the neutral angle. The pause button stops tracking.
 - Use the featured project controls or arrow keys to change projects. Each screenshot has its own image element, preventing stale previews during slow downloads. Live preview loads the selected Pages app only on request. Closing the dialog removes the embedded document.
 - Filter the project archive, open a study or select a milestone. The close control and Escape dismiss the dialog. Reduced motion switches the scroll sequence to a static gallery.
 
-## Maintenance
+## Maintain or extend
 
-- Edit the name, introduction, experience and contact details in index.html. 2030 is an estimated graduation year.
-- app.js contains the featured work, case studies, archive and milestones. To attach a certificate, redact personal identifiers, add the image to assets and set the corresponding milestone's image property, for example `image:'assets/ignite.webp'`. Until then the cards are illustrated summaries.
-- mecha/portrait.js moves a single canvas between two stages. Keep the camera at Z = 3500 in both stages, matching the projection in mecha/foundry.js. Check WebGL and the fallback independently because the fallback does not use camera Z. Check both hero and gallery on portrait and landscape screens. The bundled WebP portraits also cover startup.
-- The robot is an unofficial fan interpretation of the Strike Gundam, adapted from my Mecha Lab viewer. The character and associated designs belong to their respective rights holders. Space Grotesk, IBM Plex Mono and Three.js license files are included.
+Start with [AGENTS.md](AGENTS.md) and [CODEMAP.md](CODEMAP.md), which give coding agents exact section paths, dependencies and examples. The seven sections live under `sections/`: hero, work, archive, journey, milestones, about and contact. Their order and visibility are controlled by `site.config.json`. Edit each section's own source rather than the generated root files.
+
+```sh
+python scripts/build.py
+python scripts/build.py --check
+python -m unittest discover -s tests
+python -m http.server 8000
+```
+
+Commit the generated `index.html`, `site.css` and `app.js` with the source changes. GitHub Pages serves them directly. No remote project needs to change.
+
+Certificate scans are not yet included: the gallery contains illustrated summaries until Rahul supplies redacted images. The expected 2030 graduation date is an estimate.
+
+The robot is an unofficial fan interpretation of the Strike Gundam, adapted from my Mecha Lab viewer. The character and associated designs belong to their respective rights holders. Space Grotesk, IBM Plex Mono and Three.js license files are included.
 
 ## Motion
 

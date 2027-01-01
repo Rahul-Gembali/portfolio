@@ -1,0 +1,3 @@
+/* Future certificate collections retain reachable navigation on narrow screens. */
+#recognition:not([data-count="3"]) .pages{max-width:94vw;overflow-x:auto;white-space:nowrap}
+#recognition:not([data-count="3"]) .pages button{flex:none}
