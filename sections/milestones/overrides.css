@@ -99,3 +99,17 @@
  #recognition .certificate-caption{min-height:55px}
  #recognition .flight-lines,#recognition .pages{display:none}
 }
+
+/* The two luminous jelly capsules physically travel to the new pair. */
+#recognition .pages.spring-pills .spring-indicator{
+ background:linear-gradient(145deg,#ffcc4527,#ffcc450d);
+ border:1px solid #ffc94c90;box-shadow:0 0 15px #ffbe0020;
+}
+#recognition .pages.spring-pills button{z-index:1;transition:color .22s,border-color .22s}
+#recognition .pages.spring-pills button.is-current{border-color:transparent;background:transparent;color:#ffda6a}
+#recognition .gallery h2 span{display:inline-block}
+#recognition .certificate-caption strong{transform-origin:left center}
+@media(prefers-reduced-motion:no-preference){
+ #recognition .track{height:4px;box-shadow:0 0 12px #ffc4006b;border-radius:0 4px 4px 0}
+ #recognition .pages button:active{scale:.94 .9}
+}

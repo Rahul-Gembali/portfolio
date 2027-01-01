@@ -1,7 +1,8 @@
 import {find,clamp,reduced,fine,appear,reveal,observeVisibility} from '../../shared/animation.js';
 export function motion(){
  observeVisibility('#archive');
- reveal('#archive .sectionTop')
+ reveal('#archive .sectionTop h2');
+ reveal('#archive .filters')
  // Lay out the archived F1 frames in a single small WebP. Defer its download
  // until the archive approaches. Keep the original still for reduced data/motion.
  const projects=find('#projects');

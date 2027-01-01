@@ -1,0 +1,33 @@
+/* Absolute elastic backgrounds never change the layout or steal input. */
+.spring-indicator{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:99px;transform-origin:0 0;will-change:transform}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.mini,.talk,.round{transition:transform .42s cubic-bezier(.2,1.6,.35,1),scale .42s cubic-bezier(.2,1.5,.35,1),background-color .25s,color .25s,border-color .25s}
+ .btn:active,.mini:active,.talk:active,.round:active{scale:.94 .91}
+ .btn svg,.talk svg,.mini svg,.round svg{transition:rotate .4s cubic-bezier(.2,1.6,.35,1),scale .4s cubic-bezier(.2,1.6,.35,1)}
+ .btn:hover svg,.talk:hover svg,.mini:hover svg{rotate:-5deg;scale:1.07}
+ dialog[open]{animation:dialog-spring .48s both cubic-bezier(.2,.68,.3,1)}
+ .dialogInside .prose{animation:body-spring .52s both cubic-bezier(.2,.68,.3,1)}
+ @keyframes dialog-spring{0%{opacity:0;transform:translateY(24px) scale(.95,.96)}52%{opacity:1;transform:translateY(-5px) scale(1.012,.995)}78%{transform:translateY(1.5px) scale(.998,1.003)}100%{opacity:1;transform:none}}
+ @keyframes body-spring{0%{opacity:.1;translate:0 15px}54%{opacity:1;translate:0 -3px}78%{translate:0 1px}100%{opacity:1;translate:0 0}}
+}
+
+/* Fullscreen controls stay available at the top, then in a small dock after
+   the header leaves view. Browser safe areas and dialog top layers are respected. */
+.fullscreen-toggle{flex:none;display:grid;place-items:center}
+.fullscreen-toggle[aria-pressed=true]{color:var(--gold);border-color:#ffc40088}
+.fullscreen-toggle svg{width:19px;height:19px}
+#fullscreenDock{
+ position:fixed;z-index:70;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:42px;height:42px;min-height:42px;
+ background:#16191eea;color:#f0f0e8;border:1px solid #ffffff50;box-shadow:0 6px 20px #0005;
+}
+#fullscreenDock[aria-pressed=true]{color:var(--gold)}
+#fullscreenStatus{position:fixed;z-index:90;right:max(12px,env(safe-area-inset-right));top:max(68px,calc(env(safe-area-inset-top) + 57px));max-width:min(330px,calc(100vw - 24px));padding:12px 15px;background:#1b1e24;border:1px solid #ffffff48;border-radius:11px;color:#f0f0e8;font-size:.87rem;box-shadow:0 8px 28px #0007}
+body:has(dialog[open]) #fullscreenDock{visibility:hidden}
+@media(max-width:730px),(max-aspect-ratio:4/5) and (max-width:1024px){
+ #fullscreenHero{width:42px;height:42px;min-height:42px}
+ #fullscreenDock{width:38px;height:38px;min-height:38px}
+ #fullscreenDock svg{width:17px;height:17px}
+}
+@media(max-width:380px){
+ #fullscreenHero{width:37px;height:37px;min-height:37px}
+}

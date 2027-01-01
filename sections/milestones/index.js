@@ -1,6 +1,7 @@
 import {$,small,still,icon} from '../../shared/dom.js';
 import {body,show,enlarge,projectLinks} from '../../shared/dialog.js';
 import {milestones} from './data.js';
+import {springPills} from '../../shared/springs.js';
 export function init(){
  function certificate(m){
   enlarge(m.title,m.image,m.stamp+' — '+m.subtitle+(m.redacted?' (roll number redacted)':''),()=>story(m),'Details');
@@ -40,6 +41,7 @@ export function init(){
   tab.onclick=()=>milestone(m);
   pagesNav.appendChild(tab);return b
  });
+ const chips=springPills(pagesNav,2);
  const clamp=x=>Math.max(0,Math.min(x,1));
  const smooth=x=>clamp(x)**2*(3-2*clamp(x));
  let focusPair=-1;
@@ -63,6 +65,7 @@ export function init(){
   document.dispatchEvent(new CustomEvent('portfolio:orbit',{detail:Math.sin(progress*2*Math.PI)*.105}));
   if(pair!==focusPair){
    focusPair=pair;section.dataset.story=String(pair*2);
+   chips.set([pair*2,pair*2+1]);
    document.dispatchEvent(new CustomEvent('portfolio:story',{detail:pair*2}))
   }
   // A continuous, overlapping pair of perspective conveyors. Cards begin at

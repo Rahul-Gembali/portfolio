@@ -1,0 +1,10 @@
+@media(prefers-reduced-motion:no-preference){
+ #journey .timeline article.reached:before{animation:timeline-spring .65s both cubic-bezier(.20,.7,.30,1)}
+ @keyframes timeline-spring{
+  0%{scale:.72 .95;box-shadow:0 0 0 2px #ffc40000}
+  36%{scale:1.8 1.34;box-shadow:0 0 0 9px #ffc4001a,0 0 22px #ffc40088}
+  62%{scale:1.06 1.43}
+  81%{scale:1.36 1.19}
+  100%{scale:1.26;box-shadow:0 0 0 4px #ffc4001c,0 0 18px #ffc40077}
+ }
+}

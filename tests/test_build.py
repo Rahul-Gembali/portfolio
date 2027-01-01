@@ -48,11 +48,25 @@ class BuildTests(unittest.TestCase):
         self.assertIn('./sections/milestones/data.js', imports)
         self.assertIn('./sections/credentials/data.js', imports)
         self.assertIn('./mecha/tilt.js', imports)
+        self.assertIn('./shared/springs.js', imports)
+        self.assertIn('./shared/fullscreen.js', imports)
         versions = {value.split('?v=')[1] for value in imports.values()}
         self.assertEqual(len(versions), 1)
         release = versions.pop()
         self.assertIn(f'app.js?v={release}', html)
         self.assertIn(f'site.css?v={release}', html)
+
+    def test_fullscreen_control_without_hero(self):
+        config = self.config()
+        for entry in config['sections']:
+            if entry['name'] == 'hero':
+                entry['enabled'] = False
+        assembled = builder.assemble(config)
+        markup = Markup(assembled['index.html'])
+        self.assertIn('fullscreenDock', markup.ids)
+        self.assertIn('fullscreenStatus', markup.ids)
+        self.assertNotIn('fullscreenHero', markup.ids)
+        self.assertIn('./shared/fullscreen.js?v=', assembled['app.js'])
 
     def test_disable_each_section(self):
         for i, original in enumerate(self.config()['sections']):

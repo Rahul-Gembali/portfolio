@@ -1,6 +1,7 @@
-import {find,clamp,reduced,reveal} from '../../shared/animation.js';
+import {find,clamp,reduced,revealCascade} from '../../shared/animation.js';
 export function motion(){
- reveal('.journeyGrid>div:first-child');
+ revealCascade('.journeyGrid>div:first-child > *');
+ revealCascade('#journey .timeline article',85);
  const timeline=find('.timeline');
  let frame=0;
  function scrub(){

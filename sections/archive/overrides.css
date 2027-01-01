@@ -1,0 +1,7 @@
+#archive .filters.spring-pills{position:relative;isolation:isolate}
+#archive .filters.spring-pills .spring-indicator{background:#ffc400;border:1.5px solid #25252a;border-radius:99px;box-shadow:2px 2px #25252a66}
+#archive .filters.spring-pills button{position:relative;z-index:1;transition:color .22s,background .22s}
+#archive .filters.spring-pills button[aria-pressed=true]{background:transparent;color:#15181c}
+@media(prefers-reduced-motion:no-preference){
+ #archive .filters button:active{scale:.94 .89}
+}

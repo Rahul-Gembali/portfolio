@@ -9,6 +9,7 @@ A student portfolio for games, interfaces and experiments in creative developmen
 Run `python -m http.server 8000` from this folder, then open http://localhost:8000. The published files are ready to serve; no runtime build, API keys or database are needed. After editing source files, run the dependency-free Python builder. GitHub Pages publishes from the root of `main`. A secure origin is necessary to use the phone sensors.
 
 - Move the cursor or drag on the robot. On a phone, tilt starts by default when motion sensors are available; hold the device comfortably for calibration. If the browser requires permission, tap Enable tilt. The target button resets the neutral angle. The pause button stops tracking.
+- The fullscreen corner button enters or exits whole-page fullscreen; it remains available when scrolling. Some mobile browsers and in-app viewers block this feature, in which case the interface explains the limitation.
 - Use the featured project controls or arrow keys to change projects. Each screenshot has its own image element, preventing stale previews during slow downloads. Live preview loads the selected Pages app only on request. Closing the dialog removes the embedded document.
 - Filter the project archive, open a study or select a milestone. The close control and Escape dismiss the dialog. Reduced motion switches the scroll sequence to a static gallery.
 
@@ -31,6 +32,6 @@ The robot is an unofficial fan interpretation of the Strike Gundam, adapted from
 
 ## Motion
 
-Click or tap the robot to replay its power-up. The warm sweep is shaded on the animated geometry. Tilt mode takes priority over the replay hotspot. Scroll through Milestones to reveal overlapping left/right certificate pairs around the large upper-body robot. Tap a card or its direct-access button to zoom. A reduced-motion preference removes the entrance effects, orbit and automatic animations.
+Click or tap the robot to replay its power-up. The warm sweep is shaded on the animated geometry. Tilt mode takes priority over the replay hotspot. Scroll through Milestones to reveal overlapping left/right certificate pairs around the large upper-body robot. Tap a card or its direct-access button to zoom. The elastic selection capsules, staggered typography and control recoil use local CSS and Web Animations without extra dependencies. A reduced-motion preference removes the entrance effects, orbit and automatic animations.
 
 The archive scrubs a 16-frame preview sampled from my F1 Kinetic Scroll image sequence. The local WebP sheet loads as the archive approaches, unless reduced motion or data saving is enabled. Scroll in either direction, or move the pointer across the thumbnail. The full project still uses all 96 frames.

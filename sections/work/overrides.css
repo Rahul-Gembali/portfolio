@@ -2,3 +2,10 @@
 @media(max-width:880px){
  #work:not([data-feature-count="3"]) .choices{flex-wrap:wrap;justify-content:flex-start;gap:14px}
 }
+@media(prefers-reduced-motion:no-preference){
+ #work .choices button:before{transition:transform .5s cubic-bezier(.18,1.52,.36,1)}
+ #work .choices button span{transition:translate .48s cubic-bezier(.18,1.5,.36,1);transform-origin:left center}
+ #work .choices button:active span{scale:.97 1.05}
+ #work .choices button[aria-pressed=true]:after{animation:choice-arrow .56s both cubic-bezier(.22,.7,.3,1)}
+ @keyframes choice-arrow{0%{scale:.5;translate:-7px 0;opacity:0}48%{scale:1.2;translate:3px 0;opacity:1}75%{scale:.94;translate:-1px 0}100%{scale:1;translate:0 0;opacity:1}}
+}
