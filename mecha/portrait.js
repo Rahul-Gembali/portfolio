@@ -298,7 +298,7 @@ function init(){
   });
   if(toggle)toggle.onclick=()=>{
     tracking=!tracking;
-    if(!tracking&&tilt.enabled)tilt.stop();
+    // Pause the pose, not the chosen input mode. Resume retains tilt.
     updateHint();reset();if(tracking)ignite()
   };
   const present=new Set();

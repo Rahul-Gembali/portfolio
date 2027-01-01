@@ -25,8 +25,8 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
   const orientation=window.DeviceOrientationEvent,motion=window.DeviceMotionEvent;
   const currentAngle=()=>screen.orientation?.angle??window.orientation??0;
   const target={x:0,y:0};
-  let active=false,pending=false,which='',neutral=null,last=null,angle=0;
-  let authorized=false,token=0,polarity=0,timer,notice,rotationTimer,previousTime=0;
+  let active=false,pending=false,needsPermission=false,which='',neutral=null,last=null,angle=0;
+  let authorized=false,token=0,polarity=0,timer,fallbackTimer,notice,rotationTimer,previousTime=0;
 
   function show(text,ms=2400){
     clearTimeout(notice);
@@ -35,11 +35,11 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
     if(text&&ms)notice=setTimeout(()=>message.hidden=true,ms)
   }
   function sync(){
-    button.setAttribute('aria-pressed',String(active));
+    button.setAttribute('aria-pressed',String(active||pending));
     button.setAttribute('aria-busy',String(pending));
-    button.querySelector('span').textContent=pending?'Tilt…':active?'Tilt on':'Tilt';
+    button.querySelector('span').textContent=pending?(needsPermission?'Enable tilt':'Tilt wait'):active?'Tilt on':'Tilt';
     center.hidden=!active;
-    document.body.classList.toggle('tilting',active);
+    document.body.classList.toggle('tilting',active||pending);
     onModeChange(active||pending)
   }
   function resetTarget(){
@@ -58,10 +58,10 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
     if(!neutral){
       neutral=sample;
       which=source;
-      clearTimeout(timer);
+      clearTimeout(timer);clearTimeout(fallbackTimer);
       if(source==='orientation')window.removeEventListener('devicemotion',gravity);
       else window.removeEventListener('deviceorientation',attitude);
-      pending=false;active=true;
+      pending=needsPermission=false;active=true;
       resetTarget();sync();
       show('Tilt only · Tap the target to recenter')
     }
@@ -98,30 +98,29 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
   function detach(){
     window.removeEventListener('deviceorientation',attitude);
     window.removeEventListener('devicemotion',gravity);
-    clearTimeout(timer);clearTimeout(rotationTimer);rotationTimer=0;
+    clearTimeout(timer);clearTimeout(fallbackTimer);clearTimeout(rotationTimer);rotationTimer=0;
     neutral=last=null;polarity=0;which='';
     goalX=goalY=0;resetTarget()
   }
   function stop(reason){
     token++;
-    authorized=active=pending=false;
+    authorized=active=pending=needsPermission=false;
     detach();sync();show(reason)
   }
   function listen(){
     if(document.hidden)return;
     angle=currentAngle();
-    const unavailable=()=>stop('No motion data · Use touch instead');
-    function fallback(){
-      if(active&&neutral)return;
-      if(motion){
-        window.addEventListener('devicemotion',gravity);
-        timer=setTimeout(unavailable,2600)
-      }else timer=setTimeout(unavailable,1800)
-    }
+    // Do not silently switch to touch if mobile sensors start late, e.g.
+    // following a tab restore or browser permission change. The selected
+    // mode stays on until the user deliberately turns it off.
+    const waiting=()=>{if(!neutral&&(active||pending))show(needsPermission?'Tap Enable tilt to allow motion':'Waiting for motion · Tap Tilt to use touch',4500)};
     if(orientation){
       window.addEventListener('deviceorientation',attitude);
-      timer=setTimeout(fallback,1300)
-    }else fallback()
+      // Prefer attitude data, but try gravity promptly on phones whose
+      // browser provides only DeviceMotion.
+      if(motion)fallbackTimer=setTimeout(()=>{if(!neutral)window.addEventListener('devicemotion',gravity)},450)
+    }else if(motion)window.addEventListener('devicemotion',gravity);
+    timer=setTimeout(waiting,4000)
   }
   async function activate(automatic=false){
     if(active||pending)return;
@@ -129,15 +128,26 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
       if(!automatic)show('Tilt unavailable here · Drag to aim');return
     }
     const api=orientation??motion;
-    // Permission-gated browsers cannot request sensor access on page load.
-    // Present an explicit enable action instead of triggering an unsolicited prompt.
+    // Some browsers expose requestPermission even with permission already
+    // granted. Default to passive listening, which never opens a prompt.
+    // If a gesture is really required, the selected button offers it.
     if(automatic&&typeof api.requestPermission==='function'){
-      button.querySelector('span').textContent='Enable tilt';
+      const request=++token;
+      pending=needsPermission=authorized=true;
+      sync();onEnable();
       show('Tap Enable tilt to allow motion',3200);
+      listen();
+      if(navigator.permissions?.query){
+        Promise.all(['accelerometer','gyroscope'].map(name=>navigator.permissions.query({name}))).then(results=>{
+          if(token===request&&pending&&needsPermission&&results.every(result=>result.state==='granted')){
+            needsPermission=false;sync();show('Hold your phone steady',2400)
+          }
+        }).catch(()=>{}) // Safari may not expose either permission descriptor.
+      }
       return
     }
     const request=++token;
-    pending=true;sync();
+    pending=true;needsPermission=false;sync();
     try{
       // Request only after a deliberate tap, within the activation gesture.
       if(typeof api.requestPermission==='function'){
@@ -153,6 +163,11 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
     }
   }
   function toggle(){
+    if(pending&&needsPermission){
+      // The explicit tap is the only gesture that invokes permission.
+      token++;authorized=pending=needsPermission=false;detach();
+      activate(false);return
+    }
     if(active||pending){stop("Touch control");return}
     activate(false)
   }
@@ -170,7 +185,9 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
       detach();listen()
     }
   }
-  group.hidden=!(navigator.maxTouchPoints||matchMedia('(pointer: coarse)').matches);
+  const mobile=matchMedia('(pointer: coarse)').matches||navigator.userAgentData?.mobile===true||
+    (navigator.maxTouchPoints>0&&matchMedia('(hover: none)').matches);
+  group.hidden=!(navigator.maxTouchPoints||mobile);
   if(!group.hidden){
     button.onclick=toggle;
     center.onclick=()=>{if(last){goalX=goalY=0;recenter()}};
@@ -184,7 +201,7 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
     get active(){return active},
     get enabled(){return active||pending},
     stop:()=>stop(''),
-    startDefault:()=>{if(!group.hidden)activate(true)},
+    startDefault:()=>{if(mobile)activate(true)},
     recenter:()=>center.click(),
     apply(aim,dt){
       if(!active||!neutral)return;
