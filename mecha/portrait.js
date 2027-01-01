@@ -166,7 +166,7 @@ function pose(){
   // The projection and depth shaders use z = 3500 as the camera origin.
   cam.position.z=3500;
   cam.position.x=570+(gallery?0:90)*x;
-  cam.position.y=gallery?-1080:-585+24*y;
+  cam.position.y=gallery?-605+18*y:-585+24*y;
 }
 let lag=0,depthPass;
 function renderSuit(){
@@ -223,14 +223,14 @@ function resize(){
   const stage=gallery?vault:hero;
   const w=stage.clientWidth,h=stage.clientHeight;
   if(!w||!h)return;
-  const height=gallery?Math.max(2080,1250*h/w):Math.max(1040,1060*h/w);
+  const height=gallery?Math.max(1010,1040*h/w):Math.max(1040,1060*h/w);
   // Keep the poster visible while the drawing buffer changes size.
   stage.classList.remove('drawn');
   renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.3),2,Math.sqrt(2100000/(w*h))));
   renderer.setSize(w,h,false);
   cam.top=height/2;cam.bottom=-cam.top;cam.right=w/h*cam.top;cam.left=-cam.right;
   cam.updateProjectionMatrix();
-  rig.uniforms.distanceToModel.value=gallery?6200:4160;
+  rig.uniforms.distanceToModel.value=4160;
   dirty=true;
 }
 function updateHint(){
@@ -270,7 +270,7 @@ function reset(){
   // In the gallery the rig acknowledges the entering card. Sensor input
   // owns the pose exclusively until the visitor turns it off.
   if(gallery&&tracking&&!reduced.matches&&!tilt?.enabled&&story>=0)
-    aim.set(story===1 ? .33 : -.33, touch ? -.3 : -.115);
+    aim.set(0, touch ? -.09 : -.035);
   else aim.set(0,0);
   dirty=true;wake()
 }
@@ -291,6 +291,7 @@ function init(){
   }
   tilt=el('tilt')?tiltControls({onReset:reset,onEnable(){tracking=true;updateHint();wake()}}):{enabled:false,active:false};
   if(el('ignite'))el('ignite').onclick=ignite;
+  tilt.startDefault?.();
   document.addEventListener('portfolio:orbit',e=>{
     orbit=e.detail;
     if(gallery&&tracking&&!reduced.matches){dirty=true;wake()}

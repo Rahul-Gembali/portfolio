@@ -28,7 +28,7 @@
     {
       "name": "credentials",
       "anchor": "credentials",
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "about",

@@ -37,7 +37,7 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
   function sync(){
     button.setAttribute('aria-pressed',String(active));
     button.setAttribute('aria-busy',String(pending));
-    button.querySelector('span').textContent=pending?'Wait':'Tilt';
+    button.querySelector('span').textContent=pending?'Tilt…':active?'Tilt on':'Tilt';
     center.hidden=!active;
     document.body.classList.toggle('tilting',active);
     onModeChange(active||pending)
@@ -123,16 +123,23 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
       timer=setTimeout(fallback,1300)
     }else fallback()
   }
-  async function toggle(){
-    if(active||pending){stop('Touch control');return}
+  async function activate(automatic=false){
+    if(active||pending)return;
     if(!window.isSecureContext||(!orientation&&!motion)){
-      show('Tilt unavailable here · Drag to aim');return
+      if(!automatic)show('Tilt unavailable here · Drag to aim');return
+    }
+    const api=orientation??motion;
+    // Permission-gated browsers cannot request sensor access on page load.
+    // Present an explicit enable action instead of triggering an unsolicited prompt.
+    if(automatic&&typeof api.requestPermission==='function'){
+      button.querySelector('span').textContent='Enable tilt';
+      show('Tap Enable tilt to allow motion',3200);
+      return
     }
     const request=++token;
     pending=true;sync();
     try{
       // Request only after a deliberate tap, within the activation gesture.
-      const api=orientation??motion;
       if(typeof api.requestPermission==='function'){
         const result=await api.requestPermission();
         if(token!==request)return;
@@ -144,6 +151,10 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
     }catch{
       if(token===request)stop('Motion unavailable · Drag to aim')
     }
+  }
+  function toggle(){
+    if(active||pending){stop("Touch control");return}
+    activate(false)
   }
   function rotated(){
     if(!authorized||document.hidden)return;
@@ -173,6 +184,7 @@ export function tiltControls({onReset,onEnable,onModeChange=()=>{}}){
     get active(){return active},
     get enabled(){return active||pending},
     stop:()=>stop(''),
+    startDefault:()=>{if(!group.hidden)activate(true)},
     recenter:()=>center.click(),
     apply(aim,dt){
       if(!active||!neutral)return;

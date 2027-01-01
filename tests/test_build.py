@@ -40,6 +40,20 @@ class BuildTests(unittest.TestCase):
             self.assertEqual((ROOT/path).read_text(), contents, f'{path} is stale')
         self.check_markup(builder.assemble()['index.html'])
 
+    def test_versioned_module_imports(self):
+        html = builder.assemble()['index.html']
+        import re
+        imports = json.loads(re.search(r'<script type="importmap">(.*?)</script>', html).group(1))['imports']
+        self.assertIn('./sections/milestones/index.js', imports)
+        self.assertIn('./sections/milestones/data.js', imports)
+        self.assertIn('./sections/credentials/data.js', imports)
+        self.assertIn('./mecha/tilt.js', imports)
+        versions = {value.split('?v=')[1] for value in imports.values()}
+        self.assertEqual(len(versions), 1)
+        release = versions.pop()
+        self.assertIn(f'app.js?v={release}', html)
+        self.assertIn(f'site.css?v={release}', html)
+
     def test_disable_each_section(self):
         for i, original in enumerate(self.config()['sections']):
             with self.subTest(section=original['name']):
@@ -68,7 +82,7 @@ class BuildTests(unittest.TestCase):
         config['sections'].reverse()
         out = builder.assemble(config)
         markup = Markup(out['index.html'])
-        anchors = [s['anchor'] for s in config['sections']]
+        anchors = [s['anchor'] for s in config['sections'] if s.get('enabled', True)]
         self.assertEqual([x for x in markup.ids if x in anchors], anchors)
         self.assertEqual(out['site.css'], builder.assemble()['site.css'])
 
