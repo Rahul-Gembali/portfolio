@@ -15,10 +15,67 @@
 <meta property="og:url" content="https://rahul-gembali.vercel.app/">
 <link rel="icon" href="brand.svg">
 <link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/portrait.webp" as="image">
-<link rel="stylesheet" href="site.css?v=221ae2feec9f">
+<link rel="stylesheet" href="site.css?v=ad36962c9b03">
+<script>
+// Runs before first paint. No fake progress or dependency on the main app.
+// The timeout/skip release the page even if a module request fails.
+(()=>{
+ const root=document.documentElement;
+ if((location.hash&&location.hash!=='#home')||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+ root.classList.add('robot-boot');
+ let finished=false,main,screen,timer,oldFocus,observer,usedKeyboard=false;
+ function finish(reason){
+  if(finished)return;
+  finished=true;clearTimeout(timer);observer?.disconnect();
+  screen=screen||document.getElementById('robotBoot');
+  root.classList.remove('robot-boot');
+  root.dataset.bootResult=reason;
+  if(main)main.inert=false;
+  if(screen)screen.setAttribute('aria-hidden','true');
+  if(oldFocus?.isConnected&&oldFocus!==document.body&&oldFocus!==root)oldFocus.focus({preventScroll:true});
+  else if(screen?.contains(document.activeElement)){
+   if(usedKeyboard)document.querySelector('#home .brand')?.focus({preventScroll:true});
+   else document.activeElement.blur();
+  }
+ }
+ document.addEventListener('portfolio:robot-ready',()=>finish('ready'),{once:true});
+ document.addEventListener('portfolio:robot-unavailable',()=>finish('fallback'),{once:true});
+ timer=setTimeout(()=>finish('timeout'),12000);
+ function mount(){
+  if(finished)return true;
+  screen=document.getElementById('robotBoot');main=document.getElementById('main');
+  if(!screen||!main)return false;
+  if(document.body.classList.contains('ready')){finish('ready');return true}
+  oldFocus=document.activeElement;main.inert=true;
+  screen.setAttribute('aria-hidden','false');
+  document.getElementById('bootSkip').focus({preventScroll:true});
+  return true;
+ }
+ // The main module graph can delay DOMContentLoaded; keep Skip usable now.
+ observer=new MutationObserver(()=>{if(mount())observer.disconnect()});
+ observer.observe(root,{childList:true,subtree:true});
+ document.addEventListener('DOMContentLoaded',()=>{if(!screen&&!mount())finish('unavailable')},{once:true});
+ document.addEventListener('click',e=>{if(!finished&&e.target.closest?.('#bootSkip'))finish('skipped')});
+ document.addEventListener('keydown',e=>{
+  if(finished)return;
+  usedKeyboard=true;
+  if(e.key==='Escape'){e.preventDefault();finish('skipped')}
+  else if(e.key==='Tab'){e.preventDefault();document.getElementById('bootSkip')?.focus()}
+ });
+ window.addEventListener('pagehide',()=>finish('navigation'),{once:true});
+})();
+</script>
 </head>
 <body>
+<div id="robotBoot" role="dialog" aria-modal="true" aria-labelledby="bootTitle">
+  <div class="boot-panel">
+    <div class="boot-emblem" aria-hidden="true"><i></i><img src="brand.svg" alt="" width="72" height="41"></div>
+    <h2 id="bootTitle">Initializing<span>.</span></h2>
+    <p id="bootStatus" role="status" aria-live="polite">Preparing the interactive 3D scene</p>
+    <div class="boot-progress" aria-hidden="true"><i></i></div>
+    <button id="bootSkip" type="button">Continue without waiting <span aria-hidden="true">↗</span></button>
+  </div>
+</div>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -28,6 +85,8 @@
 <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.25.78-.56v-2.14c-3.19.69-3.86-1.35-3.86-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.29-5.22-1.27-5.22-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.17a10.8 10.8 0 0 1 5.76 0c2.2-1.48 3.16-1.17 3.16-1.17.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.15v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
 <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M13 2H5v20h14V8l-6-6v6h6M8 13h8M8 17h8"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
 <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
@@ -55,10 +114,14 @@
 <a class="btn outline social-icon" href="mailto:rahulgembali2008@gmail.com" aria-label="Email Rahul" title="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a>
 </div>
 </div>
+<div class="resume-links" role="group" aria-label="Résumé">
+<a href="resume/" class="resume-view"><svg aria-hidden="true"><use href="#file"/></svg>View résumé</a>
+<a href="resume/Rahul-Gembali-Resume.pdf" download class="resume-download"><svg aria-hidden="true"><use href="#download"/></svg>Download PDF</a>
+</div>
 </div>
 <div class="visual">
 <div class="stageArt" aria-hidden="true"><div class="dial"></div><div class="ring"><i></i><b></b></div><div class="sun"></div><div class="cross c1"></div><div class="cross c2"></div><div class="cross c3"></div><div class="ruler"></div><div class="wake"></div><div class="embers"></div></div>
-<div id="portrait"><img alt="" src="assets/portrait.webp" class="poster" fetchpriority="high"><canvas id="scene" aria-label="Mecha Lab, an interactive 3D model that follows your pointer or phone tilt."></canvas></div>
+<div id="portrait"><img alt="" src="assets/portrait.webp?v=2" class="poster" fetchpriority="low"><canvas id="scene" aria-label="Mecha Lab, an interactive 3D model that follows your pointer or phone tilt."></canvas></div>
 <button type="button" id="ignite" aria-label="Replay robot power-up" title="Replay power-up"></button>
 </div>
 </div>
@@ -115,7 +178,7 @@
 <div class="wake" aria-hidden="true"></div><div class="embers" aria-hidden="true"></div>
 <div class="floor" aria-hidden="true"></div>
 <canvas class="vault-warp" aria-hidden="true"></canvas>
-<div id="return"><img src="assets/portrait.webp" alt="" class="poster" fetchpriority="low"></div>
+<div id="return"><img src="assets/portrait.webp?v=2" alt="" class="poster" fetchpriority="low"></div>
 <div id="decks"></div>
 <div class="vault-controls">
  <div class="vault-rail"><div class="pages" aria-label="Open a record" role="group"></div></div>
@@ -135,6 +198,7 @@
 <div class="contact-actions actions">
 <a class="btn hot" href="mailto:rahulgembali2008@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Send email<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <a class="btn outline" href="https://in.linkedin.com/in/rahul-gembali/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>Connect on LinkedIn<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn outline" href="resume/Rahul-Gembali-Resume.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download résumé</a>
 </div>
 <div class="end"><img src="brand.svg" alt="RG" width="48" height="27"><a href="https://github.com/Rahul-Gembali" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a><a href="https://in.linkedin.com/in/rahul-gembali/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a><a href="#home">Back to top</a></div>
 </div></footer>
@@ -142,6 +206,6 @@
 <button type="button" id="fullscreenDock" class="round fullscreen-toggle" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#expand"/></svg></button>
 <div id="fullscreenStatus" role="status" aria-live="polite" hidden></div>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="dialogInside"><div class="dialogBar"><h2 id="detailTitle"></h2><button class="round" id="dismiss" aria-label="Close" autofocus><svg><use href="#close"/></svg></button></div><div id="detailBody"></div></div></dialog>
-<script type="importmap">{"imports":{"./mecha/armor.js":"./mecha/armor.js?v=221ae2feec9f","./mecha/equipment.js":"./mecha/equipment.js?v=221ae2feec9f","./mecha/foundry.js":"./mecha/foundry.js?v=221ae2feec9f","./mecha/index-geometry.js":"./mecha/index-geometry.js?v=221ae2feec9f","./mecha/limbs.js":"./mecha/limbs.js?v=221ae2feec9f","./mecha/occlusion.js":"./mecha/occlusion.js?v=221ae2feec9f","./mecha/portrait.js":"./mecha/portrait.js?v=221ae2feec9f","./mecha/software.js":"./mecha/software.js?v=221ae2feec9f","./mecha/tilt.js":"./mecha/tilt.js?v=221ae2feec9f","./sections/about/motion.js":"./sections/about/motion.js?v=221ae2feec9f","./sections/archive/data.js":"./sections/archive/data.js?v=221ae2feec9f","./sections/archive/index.js":"./sections/archive/index.js?v=221ae2feec9f","./sections/archive/motion.js":"./sections/archive/motion.js?v=221ae2feec9f","./sections/contact/index.js":"./sections/contact/index.js?v=221ae2feec9f","./sections/contact/motion.js":"./sections/contact/motion.js?v=221ae2feec9f","./sections/credentials/data.js":"./sections/credentials/data.js?v=221ae2feec9f","./sections/credentials/index.js":"./sections/credentials/index.js?v=221ae2feec9f","./sections/hero/index.js":"./sections/hero/index.js?v=221ae2feec9f","./sections/hero/motion.js":"./sections/hero/motion.js?v=221ae2feec9f","./sections/journey/motion.js":"./sections/journey/motion.js?v=221ae2feec9f","./sections/milestones/data.js":"./sections/milestones/data.js?v=221ae2feec9f","./sections/milestones/flight.js":"./sections/milestones/flight.js?v=221ae2feec9f","./sections/milestones/index.js":"./sections/milestones/index.js?v=221ae2feec9f","./sections/milestones/motion.js":"./sections/milestones/motion.js?v=221ae2feec9f","./sections/milestones/vault-data.js":"./sections/milestones/vault-data.js?v=221ae2feec9f","./sections/milestones/warp.js":"./sections/milestones/warp.js?v=221ae2feec9f","./sections/work/data.js":"./sections/work/data.js?v=221ae2feec9f","./sections/work/index.js":"./sections/work/index.js?v=221ae2feec9f","./sections/work/motion.js":"./sections/work/motion.js?v=221ae2feec9f","./shared/animation.js":"./shared/animation.js?v=221ae2feec9f","./shared/dialog.js":"./shared/dialog.js?v=221ae2feec9f","./shared/dom.js":"./shared/dom.js?v=221ae2feec9f","./shared/frame.js":"./shared/frame.js?v=221ae2feec9f","./shared/fullscreen.js":"./shared/fullscreen.js?v=221ae2feec9f","./shared/robot-effects.js":"./shared/robot-effects.js?v=221ae2feec9f","./shared/springs.js":"./shared/springs.js?v=221ae2feec9f","./shared/ui-motion.js":"./shared/ui-motion.js?v=221ae2feec9f","./mecha/foundry.js?v=13":"./mecha/foundry.js?v=221ae2feec9f","./mecha/limbs.js?v=12":"./mecha/limbs.js?v=221ae2feec9f","./mecha/equipment.js?v=12":"./mecha/equipment.js?v=221ae2feec9f","./mecha/armor.js?v=13":"./mecha/armor.js?v=221ae2feec9f","./mecha/occlusion.js?v=12":"./mecha/occlusion.js?v=221ae2feec9f"}}</script>
-<script type="module" src="app.js?v=221ae2feec9f"></script>
+<script type="importmap">{"imports":{"./mecha/armor.js":"./mecha/armor.js?v=ad36962c9b03","./mecha/equipment.js":"./mecha/equipment.js?v=ad36962c9b03","./mecha/foundry.js":"./mecha/foundry.js?v=ad36962c9b03","./mecha/index-geometry.js":"./mecha/index-geometry.js?v=ad36962c9b03","./mecha/limbs.js":"./mecha/limbs.js?v=ad36962c9b03","./mecha/occlusion.js":"./mecha/occlusion.js?v=ad36962c9b03","./mecha/portrait.js":"./mecha/portrait.js?v=ad36962c9b03","./mecha/software.js":"./mecha/software.js?v=ad36962c9b03","./mecha/tilt.js":"./mecha/tilt.js?v=ad36962c9b03","./sections/about/motion.js":"./sections/about/motion.js?v=ad36962c9b03","./sections/archive/data.js":"./sections/archive/data.js?v=ad36962c9b03","./sections/archive/index.js":"./sections/archive/index.js?v=ad36962c9b03","./sections/archive/motion.js":"./sections/archive/motion.js?v=ad36962c9b03","./sections/contact/index.js":"./sections/contact/index.js?v=ad36962c9b03","./sections/contact/motion.js":"./sections/contact/motion.js?v=ad36962c9b03","./sections/credentials/data.js":"./sections/credentials/data.js?v=ad36962c9b03","./sections/credentials/index.js":"./sections/credentials/index.js?v=ad36962c9b03","./sections/hero/index.js":"./sections/hero/index.js?v=ad36962c9b03","./sections/hero/motion.js":"./sections/hero/motion.js?v=ad36962c9b03","./sections/journey/motion.js":"./sections/journey/motion.js?v=ad36962c9b03","./sections/milestones/data.js":"./sections/milestones/data.js?v=ad36962c9b03","./sections/milestones/flight.js":"./sections/milestones/flight.js?v=ad36962c9b03","./sections/milestones/index.js":"./sections/milestones/index.js?v=ad36962c9b03","./sections/milestones/motion.js":"./sections/milestones/motion.js?v=ad36962c9b03","./sections/milestones/vault-data.js":"./sections/milestones/vault-data.js?v=ad36962c9b03","./sections/milestones/warp.js":"./sections/milestones/warp.js?v=ad36962c9b03","./sections/work/data.js":"./sections/work/data.js?v=ad36962c9b03","./sections/work/index.js":"./sections/work/index.js?v=ad36962c9b03","./sections/work/motion.js":"./sections/work/motion.js?v=ad36962c9b03","./shared/animation.js":"./shared/animation.js?v=ad36962c9b03","./shared/boot.js":"./shared/boot.js?v=ad36962c9b03","./shared/dialog.js":"./shared/dialog.js?v=ad36962c9b03","./shared/dom.js":"./shared/dom.js?v=ad36962c9b03","./shared/frame.js":"./shared/frame.js?v=ad36962c9b03","./shared/fullscreen.js":"./shared/fullscreen.js?v=ad36962c9b03","./shared/robot-effects.js":"./shared/robot-effects.js?v=ad36962c9b03","./shared/springs.js":"./shared/springs.js?v=ad36962c9b03","./shared/ui-motion.js":"./shared/ui-motion.js?v=ad36962c9b03","./mecha/foundry.js?v=13":"./mecha/foundry.js?v=ad36962c9b03","./mecha/limbs.js?v=12":"./mecha/limbs.js?v=ad36962c9b03","./mecha/equipment.js?v=12":"./mecha/equipment.js?v=ad36962c9b03","./mecha/armor.js?v=13":"./mecha/armor.js?v=ad36962c9b03","./mecha/occlusion.js?v=12":"./mecha/occlusion.js?v=ad36962c9b03"}}</script>
+<script type="module" src="app.js?v=ad36962c9b03"></script>
 </body></html>

@@ -55,6 +55,21 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f'Sitemap: {home}sitemap.xml', robots)
         self.assertNotIn('Disallow:', robots)
 
+    def test_resume_and_boot(self):
+        html = builder.assemble()['index.html']
+        self.assertIn('id="robotBoot"', html)
+        self.assertIn("portfolio:robot-ready", html)
+        self.assertIn('href="resume/"', html)
+        self.assertIn('href="resume/Rahul-Gembali-Resume.pdf" download', html)
+        resume = ROOT/'resume'
+        self.assertIn('Rahul Gembali', (resume/'index.html').read_text())
+        self.assertTrue((resume/'Rahul-Gembali-Resume.pdf').read_bytes().startswith(b'%PDF'))
+        config = self.config()
+        for s in config['sections']:
+            if s['name'] == 'hero':
+                s['enabled'] = False
+        self.assertNotIn('id="robotBoot"', builder.assemble(config)['index.html'])
+
     def test_versioned_module_imports(self):
         html = builder.assemble()['index.html']
         import re

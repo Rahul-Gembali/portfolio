@@ -1,0 +1,38 @@
+{
+  "name": "Rahul Gembali",
+  "headline": "Computer Science Student | AI-Assisted Development & Interactive Design",
+  "location": "Visakhapatnam, Andhra Pradesh, India",
+  "links": [
+    {"label": "rahulgembali2008@gmail.com", "url": "mailto:rahulgembali2008@gmail.com"},
+    {"label": "rahul-gembali.vercel.app", "url": "https://rahul-gembali.vercel.app/"},
+    {"label": "github.com/Rahul-Gembali", "url": "https://github.com/Rahul-Gembali"},
+    {"label": "linkedin.com/in/rahul-gembali", "url": "https://in.linkedin.com/in/rahul-gembali/"}
+  ],
+  "summary": "First-year B.Tech Computer Science student building interactive web experiences, browser games and simulations. Interested in AI orchestration, agentic workflows and thoughtful UI/UX. Seeking internships to learn and contribute through hands-on projects.",
+  "education": {
+    "title": "B.Tech, Computer Science and Engineering",
+    "organization": "Avanthi Institute of Engineering and Technology, Andhra Pradesh",
+    "date": "2026 - 2030 (expected)"
+  },
+  "skills": [
+    {"label": "Languages", "detail": "C (learning); JavaScript, TypeScript, HTML, CSS (AI-assisted projects)"},
+    {"label": "Development & design", "detail": "Three.js, React, responsive UI/UX, interaction design, browser game prototyping, Git/GitHub"},
+    {"label": "AI workflows (exploring)", "detail": "Codex, Antigravity, agent orchestration, Model Context Protocol (MCP)"}
+  ],
+  "projects": [
+    {"title": "Kestrel - Drone Fleet Simulator", "tech": "React, TypeScript, Three.js", "url": "https://github.com/Rahul-Gembali/drone-fleet-simulator", "detail": "Built a fleet mission-planning simulator for a flood-survey scenario with task assignment, route replanning, battery constraints and interactive trade-off visualization."},
+    {"title": "Ananta Arcade", "tech": "Three.js, WebGL, WebGPU", "url": "https://github.com/Rahul-Gembali/ananta-arcade", "detail": "Created an Indian-inspired browser driving game with a city-to-highway environment, interactive vehicle controls and visual graphics experiments."},
+    {"title": "Mecha Lab & Interactive Portfolio", "tech": "Three.js, JavaScript, CSS", "url": "https://rahul-gembali.vercel.app/", "detail": "Designed a custom interactive 3D robot viewer with pointer and mobile tilt controls, and a portfolio with scroll-driven project and achievement previews."},
+    {"title": "CampusQuiz", "tech": "JavaScript, IndexedDB, AI integrations", "url": "https://github.com/Rahul-Gembali/CampusQuiz-Next", "detail": "Prototyped student and faculty quiz workflows, question management, exam results and optional AI-assisted question creation."}
+  ],
+  "experience": {
+    "title": "Cyber Crime Department Intern",
+    "organization": "Visakhapatnam City Police",
+    "date": "2 Jul - 6 Aug 2026",
+    "detail": "Completed an on-site internship at the Cyber Cell in Yendada and the Commissioner’s Office. Assisted visitors with written complaints and applications, and observed public-service workflows."
+  },
+  "achievements": [
+    {"title": "IGNITE 2026 | Certificate of Achievement", "detail": "Raghu Engineering College, 25-hour hackathon; presented Kestrel in the final evaluation."},
+    {"title": "2023 NSS Space Settlement Contest | Honorable mention", "detail": "National Space Society; contributed to a school team’s theoretical space-settlement research proposal."}
+  ]
+}

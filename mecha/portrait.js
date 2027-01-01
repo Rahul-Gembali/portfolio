@@ -267,7 +267,7 @@ function frame(t){
   if(dirty||!settled||tracking&&!reduced.matches){pose();renderSuit();dirty=false;
     const stage=gallery?vault:hero;
     if(!stage.classList.contains('drawn'))stage.classList.add('drawn')}
-  if(first){first=false;document.body.classList.add('ready')}
+  if(first){first=false;document.body.classList.add('ready');document.dispatchEvent(new CustomEvent('portfolio:robot-ready',{detail:{mode:software?'software':'webgl'}}))}
   if(!settled||tracking&&(!reduced.matches||steering))wake()
 }
 function wake(){
@@ -351,4 +351,4 @@ function init(){
   resize();updateHint();ignite();wake();
 }
 import {softwareRenderer} from './software.js';
-try{if(canvas)init()}catch(e){console.error(e);document.body.classList.add('static')}
+try{if(canvas)init()}catch(e){console.error(e);document.body.classList.add('static');document.dispatchEvent(new Event('portfolio:robot-unavailable'))}

@@ -14,6 +14,8 @@ Use these repo-root slash paths in coding-agent requests. The compiled static pa
 | `/sections/contact` | Email, copy button and social links |
 | `/site.config.json` | Enable, disable, add, and order sections |
 | `/shared/template.html` | HTML shell, metadata, favicon, fonts |
+| `/shared/boot.html`, `/shared/boot.css`, `/shared/boot.js` | First-visit loading screen, first-frame readiness, bounded fallback/skip |
+| `/resume/data.json`, `/resume/style.css`, `/scripts/build_resume.py` | Résumé content, web view and one-page PDF generator |
 | `/robots.txt`, `/sitemap.xml` | Search crawler access and canonical Vercel homepage discovery |
 | `/shared/icons.html`, `/shared/dialog.html`, `/shared/dialog.js`, `/shared/overrides.css` | Shared icons, glass modal, zoom viewer, live iframe |
 | `/shared/style.css`, `/shared/animation.js`, `/shared/springs.js`, `/shared/ui-motion.js`, `/shared/robot-effects.js`, `/shared/dom.js` | Theme tokens, common UI, shared CSS, effect helpers, event contracts and utilities |
@@ -24,6 +26,8 @@ Use these repo-root slash paths in coding-agent requests. The compiled static pa
 
 ## Common requests
 
+- **Update résumé:** edit `/resume/data.json` and run `python scripts/build_resume.py` (optional local ReportLab, not a site-build dependency). Commit `/resume/index.html` and `/resume/Rahul-Gembali-Resume.pdf` with the source. The hero and Contact use relative file links; the view page is intentionally not indexed to keep search focused on the canonical portfolio homepage. Verify the PDF is exactly one page and text can be selected/extracted.
+- **Change startup screen:** edit `/shared/boot.*`; the main builder inlines the small controller before first paint when Hero is enabled. The robot emits `portfolio:robot-ready` on its first rendered frame and `portfolio:robot-unavailable` on initialization/import failure. A 12-second timeout and Escape/Skip prevent a blocked site. Anchor links and back/forward navigation bypass the intro. Leave the static poster available for fallback and JS-disabled visitors.
 - **Change the public search domain:** update the canonical link and Open Graph URL in `/shared/template.html`, the sitemap URL in `/robots.txt`, and the homepage URL in `/sitemap.xml` together. The portfolio is one page; section hash links are not separate sitemap pages. Preserve the Google verification tag, rebuild, and verify the live preferred domain.
 - **Add a featured project:** `/sections/work/data.js`. Duplicate an entry with a unique key; use its key for `assets/<key>.webp`. Add title, label/category, repo name, CTA, tech, alt, summary and story. The list, counters and arrows derive from data. Set `embed:false` if the live page disallows frames. Optional `theme:'ananta'`, `'kestrel'` or `'campus'` reuses an existing visual theme. For a new theme, edit only Work's style and motion files. If making it first, update the static no-JS fallback in Work's markup too.
 - **Add a small project:** `/sections/archive/data.js`. Append `[id,title,category,repo,description]` and a matching `assets/<id>.webp`. Existing categories are Motion, Games and Tools. Add new category buttons in Archive's HTML if needed. The Vault automatically reuses the preview, title, description and repo from this entry (except the central Mecha Lab robot).

@@ -88,14 +88,18 @@ def assemble(config=None):
                 calls[fn].append(f"{alias}();")
     entry += imports + calls['init'] + calls['motion']
     if active & {'hero','milestones'}:
-        entry.append("import('./mecha/portrait.js');")
+        entry.append("import('./mecha/portrait.js').catch(error=>{console.error(error);document.body.classList.add('static');document.dispatchEvent(new Event('portfolio:robot-unavailable'))});")
     js = '\n'.join(entry)+'\n'
     template = read('shared/template.html')
+    # The first-paint boot shell is only used when the hero exists. Inline its
+    # tiny controller so it can start before the deferred module graph arrives.
+    template = template.replace('<!-- BOOT SCRIPT -->', '<script>\n'+read('shared/boot.js')+'</script>' if 'hero' in active else '')
+    template = template.replace('<!-- BOOT MARKUP -->', read('shared/boot.html').strip() if 'hero' in active else '')
+    if 'hero' in active:
+        css += '\n/* shared/boot.css */\n'+read('shared/boot.css')
     # Skip link remains useful when the work section is switched off.
     if 'work' not in active:
         template = template.replace('href="#work">Skip to projects','href="#main">Skip to content')
-    if 'hero' not in active:
-        template = template.replace('<link rel="preload" href="assets/portrait.webp" as="image">\n','')
     # Hash the source modules as well, so markup/entry URLs change on each edit.
     source_files = sorted(p for parent in ('shared','sections','mecha') for p in (ROOT/parent).rglob('*.js'))
     token = hashlib.sha256((css+js+''.join(fragments)).encode())
