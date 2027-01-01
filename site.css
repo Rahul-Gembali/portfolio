@@ -1406,6 +1406,100 @@ body:has(dialog[open]) #fullscreenDock{visibility:hidden}
  #fullscreenHero{width:37px;height:37px;min-height:37px}
 }
 
+/* Shared detail surfaces: optically tinted glass, not a blurred image.
+   Keep the one expensive backdrop blur confined to the opened modal.
+   The page/robot are already paused while a dialog is open. */
+#detail{
+ --glass-line:rgba(224,237,255,.24);
+ --glass-shine:rgba(233,244,255,.42);
+ --glass-bg:#1a202b;
+ border:1px solid var(--glass-line);
+ border-radius:26px;
+ background:
+  radial-gradient(ellipse at 12% -8%,#adc6ed20 0%,transparent 58%),
+  radial-gradient(ellipse at 105% 110%,#759bea14,transparent 56%),
+  linear-gradient(155deg,#262c37,#141923 75%);
+ box-shadow:0 28px 90px #000a,inset 0 1px 0 var(--glass-shine),inset 1px 0 0 #ffffff13,inset 0 -1px 0 #ffffff10;
+ overflow:auto;
+}
+#detail::backdrop{background:rgba(4,6,10,.57);backdrop-filter:none}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #detail{
+  background:
+   radial-gradient(ellipse at 11% -12%,#f1f7ff20,transparent 60%),
+   radial-gradient(ellipse at 110% 110%,#80aaff17,transparent 55%),
+   linear-gradient(150deg,rgba(31,39,51,.85),rgba(13,18,28,.85) 75%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  backdrop-filter:blur(18px) saturate(145%);
+ }
+}
+#detail .dialogInside{position:relative}
+#detail .dialogBar{
+ background:linear-gradient(145deg,rgba(56,65,81,.97),rgba(25,31,42,.96));
+ border-bottom:1px solid #c8def51c;
+ border-radius:25px 25px 0 0;
+ gap:14px;padding:16px 24px;
+ box-shadow:0 1px 0 #0003,inset 0 1px 0 #ffffff34;
+}
+#detail .dialogBar h2{color:#f5f8fb;line-height:1.13;overflow-wrap:anywhere}
+#detail .dialogBar .round{
+ width:42px;min-width:42px;height:42px;min-height:42px;
+ border-radius:50%;border:1px solid #d2e4ff44;
+ background:linear-gradient(155deg,#ffffff21,#c3d5f409);
+ box-shadow:inset 0 1px 0 #ffffff50,0 4px 12px #0003;
+ backdrop-filter:none;
+}
+#detail #dismiss:hover,#detail #dismiss:focus-visible{background:linear-gradient(150deg,#ffffff35,#ffffff16);border-color:#e1edff9c}
+#detail .prose p{color:#e0e6ed}
+#detail .prose h3{color:#f5f8fb}
+#detail .prose .tag{color:#e4eaf4}
+#detail .prose .actions .outline,#detail .certificate-open,
+#detail .lensTools button,#detail .liveBar button{
+ background:linear-gradient(160deg,#ffffff1a,#b8d1fb09);
+ border:1px solid #e1ebff3b;box-shadow:inset 0 1px 0 #ffffff2e,0 3px 12px #0003;
+ border-radius:999px;color:#f3f5fa;
+}
+#detail .prose .actions .outline:hover,#detail .certificate-open:hover,
+#detail .lensTools button:not(:disabled):hover,#detail .liveBar button:hover{background:#ffffff26}
+#detail .prose .actions a.hot{border-radius:999px;box-shadow:inset 0 1px 0 #fff5,0 4px 14px #0003}
+#detail .dialogImg,#detail .lens,#detail .livePane{
+ background:#0d1118;box-shadow:none;
+}
+/* Actual scans/previews remain unfiltered and keep their original zoom,
+   fit and dimensions. Only the surrounding chrome is glass. */
+#detail .dialogImg img,#detail .lens img{filter:none;backdrop-filter:none;opacity:1}
+#detail .lensTools,#detail .liveBar{
+ background:linear-gradient(160deg,#b7d1f51a,#7c9ac206);
+ border-top:1px solid #ffffff20;
+ padding:10px 16px;gap:12px;
+}
+#detail .lensTools button{min-height:39px;min-width:39px;padding:5px 14px}
+#detail .lensTools button:disabled{opacity:.46}
+#detail #percent{min-width:46px;text-align:center;font-variant-numeric:tabular-nums;color:#e3eafa}
+#detail .vault-directory-card{background:linear-gradient(155deg,#ffffff11,#10162173);border-color:#d5e8ff26;box-shadow:inset 0 1px 0 #ffffff12;border-radius:15px}
+#detail .vault-directory-card small{color:#d4dcea}
+#detail .vault-directory-card:hover,#detail .vault-directory-card:focus-visible{border-color:#ffda72}
+#detail .storyText .artwork{filter:none}
+@media(max-width:730px){
+ #detail{border-radius:22px;max-height:92dvh}
+ #detail.lightbox{width:96vw;max-width:96vw;max-height:95dvh}
+ #detail .dialogBar{padding:13px 14px;border-radius:21px 21px 0 0}
+ #detail .dialogBar h2{font-size:clamp(1.22rem,5vw,1.55rem)}
+ #detail .dialogBar .round{width:40px;min-width:40px;height:40px;min-height:40px}
+ #detail .lensTools{gap:8px;padding:9px 10px}
+ #detail .lensTools button{padding-inline:11px}
+ #detail.playing{max-height:96dvh}
+}
+@media(prefers-reduced-motion:no-preference){
+ #detail[open]{animation:glassEnter .29s cubic-bezier(.2,.78,.25,1)}
+ @keyframes glassEnter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ #detail{background:#191f29;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:#a6b0c1}
+ #detail .dialogBar{background:#262d3a}
+ #detail .prose p{color:#f0f4fc}
+}
+
 /* sections/archive/overrides.css */
 #archive .filters.spring-pills{position:relative;isolation:isolate}
 #archive .filters.spring-pills .spring-indicator{background:#ffc400;border:1.5px solid #25252a;border-radius:99px;box-shadow:2px 2px #25252a66}
@@ -1529,8 +1623,9 @@ body:has(dialog[open]) #fullscreenDock{visibility:hidden}
 #recognition #decks{position:absolute;inset:0;pointer-events:none;z-index:auto}
 #recognition .milestone{
  top:50%;left:50%;width:var(--vault-card-width,min(24.2vw,365px));min-height:0;height:auto;
- isolation:isolate;transform-origin:center;outline-offset:3px;backface-visibility:hidden;
+ isolation:isolate;transform-origin:center;outline-offset:3px;backface-visibility:hidden;will-change:transform;contain:layout style;
 }
+#recognition .milestone[data-depth="hidden"]{will-change:auto;content-visibility:hidden}
 #recognition .milestone.has-certificate,#recognition .milestone.activity-card,#recognition .milestone.vault-project{
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
  aspect-ratio:1.25;min-height:0;padding:0;gap:0;text-align:left;align-items:stretch;justify-content:stretch;

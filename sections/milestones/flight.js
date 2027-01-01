@@ -3,6 +3,7 @@
 // emerges from the robot silhouette. A late bend sends it beyond an edge.
 export const SPACING=.245;
 export const READ_DEPTH=.66;
+export const MAX_DEPTH=1.15;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export const smooth=x=>clamp(x)**2*(3-2*clamp(x));
 const routes=[
@@ -23,9 +24,9 @@ const routes=[
  [ .31,.06, .245,.27,1,'right']
 ];
 export function flight(index,u,phone,w,h,baseWidth,aspect=1.25){
- if(u<0||u>1.15)return null;
+ if(u<0||u>MAX_DEPTH)return null;
  const route=routes[index%routes.length];
- const [dx,dy]=phone?route.slice(2,4):route.slice(0,2);
+ const dx=route[phone?2:0],dy=route[phone?3:1];
  const exit=route[5],originY=phone?.39:.49;
  // Reciprocal depth, rather than an opacity or flat scale tween.
  const distance=t=>1/Math.max(.23,1.65-1.2*t)-1/1.65;

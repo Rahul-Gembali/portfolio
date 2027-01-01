@@ -19,8 +19,9 @@
 #recognition #decks{position:absolute;inset:0;pointer-events:none;z-index:auto}
 #recognition .milestone{
  top:50%;left:50%;width:var(--vault-card-width,min(24.2vw,365px));min-height:0;height:auto;
- isolation:isolate;transform-origin:center;outline-offset:3px;backface-visibility:hidden;
+ isolation:isolate;transform-origin:center;outline-offset:3px;backface-visibility:hidden;will-change:transform;contain:layout style;
 }
+#recognition .milestone[data-depth="hidden"]{will-change:auto;content-visibility:hidden}
 #recognition .milestone.has-certificate,#recognition .milestone.activity-card,#recognition .milestone.vault-project{
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
  aspect-ratio:1.25;min-height:0;padding:0;gap:0;text-align:left;align-items:stretch;justify-content:stretch;

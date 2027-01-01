@@ -4,6 +4,7 @@ let lastFocus=null;
 export function show(title,contents,zoom=false){
  if(!dialog.open)lastFocus=document.activeElement;
  $('detailTitle').textContent=title;
+ dialog.classList.remove('playing');
  dialog.classList.toggle('lightbox',zoom);
  body.innerHTML=contents;
  if(!dialog.open){dialog.showModal();document.dispatchEvent(new CustomEvent('portfolio:dialog',{detail:true}))}

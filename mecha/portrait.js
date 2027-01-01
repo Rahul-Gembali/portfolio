@@ -3,6 +3,8 @@ import {tiltControls} from './tilt.js';
 import * as T from './three.js';
 import {buildSuit} from './armor.js?v=13';
 import {bake} from './occlusion.js?v=12';
+import {indexSuit} from './index-geometry.js';
+import {renderFrame} from '../shared/frame.js';
 const el=id=>document.getElementById(id);
 const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;
 const {sin,exp}=Math;
@@ -162,7 +164,8 @@ function pose(){
   shield.rotation.set(.08*gy-.10*profile,-.15*gx+.57,-.108*gx+.075*Math.max(0,gx)-.035*gy-.094*gx*gy);
   rifle.rotation.set(-.055*gy-.085*profile,-.075*gx-.085,-.251-.12*gx+.13*Math.min(0,gx)+.033*gy-.167*gx*gy);
 
-  base.updateMatrixWorld(true);
+  // The software renderer updates the world itself; GPU passes share this pose.
+  if(!software)base.updateMatrixWorld(true);
   // The projection and depth shaders use z = 3500 as the camera origin.
   cam.position.z=3500;
   cam.position.x=570+(gallery?0:90)*x;
@@ -219,15 +222,19 @@ function studio(){
 const canvas=el('scene'),hero=el('portrait'),vault=el('return'),toggle=el('pause');
 if(!hero&&vault){gallery=true;angle=0}
 let previous=0,raf=0,dirty=true,first=true,tilt,visible=true,software=false,paused=false;
+let sizedStage=null,sizedW=0,sizedH=0,sizedRatio=0;
 function resize(){
   const stage=gallery?vault:hero;
   const w=stage.clientWidth,h=stage.clientHeight;
   if(!w||!h)return;
+  const ratio=Math.min(Math.max(devicePixelRatio,1.3),2,Math.sqrt(2100000/(w*h)));
+  if(stage===sizedStage&&w===sizedW&&h===sizedH&&ratio===sizedRatio)return;
   const height=gallery?Math.max(1010,1040*h/w):Math.max(1040,1060*h/w);
   // Keep the poster visible while the drawing buffer changes size.
   stage.classList.remove('drawn');
-  renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.3),2,Math.sqrt(2100000/(w*h))));
-  renderer.setSize(w,h,false);
+  if(ratio!==sizedRatio)renderer.setPixelRatio(ratio);
+  if(w!==sizedW||h!==sizedH||ratio!==sizedRatio)renderer.setSize(w,h,false);
+  sizedStage=stage;sizedW=w;sizedH=h;sizedRatio=ratio;
   cam.top=height/2;cam.bottom=-cam.top;cam.right=w/h*cam.top;cam.left=-cam.right;
   cam.updateProjectionMatrix();
   rig.uniforms.distanceToModel.value=4160;
@@ -258,12 +265,13 @@ function frame(t){
   }
   const settled=gear.distanceToSquared(aim)<1e-7&&neck.distanceToSquared(aim)<1e-8&&velocity.lengthSq()<1e-6;
   if(dirty||!settled||tracking&&!reduced.matches){pose();renderSuit();dirty=false;
-    (gallery?vault:hero).classList.add('drawn')}
+    const stage=gallery?vault:hero;
+    if(!stage.classList.contains('drawn'))stage.classList.add('drawn')}
   if(first){first=false;document.body.classList.add('ready')}
   if(!settled||tracking&&(!reduced.matches||steering))wake()
 }
 function wake(){
-  if(!raf&&visible&&!paused&&!document.hidden)raf=requestAnimationFrame(frame)
+  if(!raf&&visible&&!paused&&!document.hidden){raf=1;renderFrame(frame)}
 }
 let story=0;
 function reset(){
@@ -285,7 +293,10 @@ function init(){
   rig=buildSuit();scene.add(rig.base);prepareContacts();
   if(gl){
     renderer=new T.WebGLRenderer({canvas,context:gl,...options});
-    bake(rig);studio();
+    bake(rig);indexSuit(rig);studio();
+    // Light and camera targets are stationary. Update their matrices once;
+    // pose() updates the rig once before both depth and shaded passes.
+    scene.updateMatrixWorld(true);scene.matrixWorldAutoUpdate=false;
   }else{
     software=true;renderer=softwareRenderer(canvas,rig)
   }
@@ -294,7 +305,7 @@ function init(){
   tilt.startDefault?.();
   document.addEventListener('portfolio:orbit',e=>{
     orbit=e.detail;
-    if(gallery&&tracking&&!reduced.matches){dirty=true;wake()}
+    if(gallery&&tracking&&!reduced.matches&&!tilt.enabled){dirty=true;wake()}
   });
   if(toggle)toggle.onclick=()=>{
     tracking=!tracking;

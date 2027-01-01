@@ -14,7 +14,7 @@ Use these repo-root slash paths in coding-agent requests. The compiled static pa
 | `/sections/contact` | Email, copy button and social links |
 | `/site.config.json` | Enable, disable, add, and order sections |
 | `/shared/template.html` | HTML shell, metadata, favicon, fonts |
-| `/shared/icons.html`, `/shared/dialog.html`, `/shared/dialog.js` | Shared icons, accessible modal, zoom viewer, live iframe |
+| `/shared/icons.html`, `/shared/dialog.html`, `/shared/dialog.js`, `/shared/overrides.css` | Shared icons, glass modal, zoom viewer, live iframe |
 | `/shared/style.css`, `/shared/animation.js`, `/shared/springs.js`, `/shared/ui-motion.js`, `/shared/robot-effects.js`, `/shared/dom.js` | Theme tokens, common UI, shared CSS, effect helpers, event contracts and utilities |
 | `/shared/fullscreen.js` | Whole-page fullscreen, hero and scrolling dock controls, permission/error feedback |
 | `/mecha` | Shared 3D engine, joints, paint, geometry, pointer and tilt tracking |
@@ -40,11 +40,13 @@ The Python standard-library builder assembles HTML at build time, so there is no
 
 ## Robot and event contracts
 
-Hero and Milestones share one Three.js canvas. `mecha/portrait.js` transfers it between visible hosts and manages rendering, input and reduced motion. It also supports either host independently. `mecha/tilt.js` owns sensor calibration and tilt mode; pointer input must not override tilt. On mobile, tilt is selected by default when sensor permission is implicit; pending tilt waits for late readings without falling back to pointer input. Permission-gated browsers first listen passively (including previously granted access); if a browser requires a new grant, the Enable tilt button requests it on a deliberate tap. Touch-capable desktops can enable tilt manually. Pausing tracking does not change the selected input mode. The gallery uses a torso camera rather than the previous full-body view. Keep camera Z = 3500 consistent with the shader projection in `mecha/foundry.js`. Check WebGL and software fallback independently.
+Hero and Milestones share one Three.js canvas. `mecha/portrait.js` transfers it between visible hosts and manages rendering, input and reduced motion. It also supports either host independently. `mecha/tilt.js` owns sensor calibration and tilt mode; pointer input must not override tilt. On mobile, tilt is selected by default when sensor permission is implicit; pending tilt waits for late readings without falling back to pointer input. Permission-gated browsers first listen passively (including previously granted access); if a browser requires a new grant, the Enable tilt button requests it on a deliberate tap. Touch-capable desktops can enable tilt manually. Pausing tracking does not change the selected input mode. The gallery uses a torso camera rather than the previous full-body view. `mecha/index-geometry.js` indexes exact duplicate GPU vertex attributes after the AO bake; the original triangle order, normals, material attributes, and shader inputs are unchanged. The CPU rasterizer keeps its original non-indexed triangle data. `shared/frame.js` coalesces Vault layout and the robot draw into the same frame, in that order. The Vault updates only the visible depth range; keep offscreen records inert and free of compositor layers. Keep camera Z = 3500 consistent with the shader projection in `mecha/foundry.js`. Check WebGL and software fallback independently.
 - `portfolio:dialog` detail boolean pauses/resumes the robot.
 - `portfolio:story` detail index controls gallery focus; `portfolio:orbit` detail radians changes gallery view.
 - `portfolio:ignite` detail gallery boolean triggers ring effects.
 - `portfolio:project` detail project key triggers the Work transition.
+
+The shared detail dialog uses tinted glass with one bounded backdrop filter and an opaque fallback. Keep certificate/project images unfiltered, and pause the background robot and flight animations while the modal is open.
 
 For UI motion: `springIn` and `revealCascade` in `shared/animation.js` provide finite staggered entrances; `springPills` in `shared/springs.js` handles measured elastic selection indicators (one each for Archive and the Vault). CSS keyframes live in each section's overrides. Fullscreen uses the browser's document-level API. Reduced-motion preferences disable the extra effects.
 
