@@ -6,7 +6,7 @@ export function motion(){
   if(e.detail<0)return;
   pulse(true);
   const cards=document.querySelectorAll('.milestone');
-  [cards[e.detail],cards[e.detail+1]].forEach((card,i)=>{if(card)pop(card.querySelector('.certificate-caption strong'),70+i*65,.7)});
+  if(cards[e.detail])pop(cards[e.detail].querySelector('.certificate-caption strong'),65,.7);
   pop(document.querySelector('.gallery h2 span'),0,.85);
   const icon=document.querySelectorAll('.milestone')[e.detail]?.querySelector('.artwork');
   stop(icon);

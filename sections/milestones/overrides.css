@@ -1,115 +1,111 @@
-/* Future certificate collections retain reachable navigation on narrow screens. */
-#recognition:not([data-count="3"]) .pages{max-width:94vw;overflow-x:auto;white-space:nowrap}
-#recognition:not([data-count="3"]) .pages button{flex:none}
-
-/* Genuine document, contained in its original proportions. No baked data overlay. */
-#recognition .milestone.has-certificate{
- display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;justify-content:stretch;align-items:stretch;gap:0;padding:0;
- aspect-ratio:1.25;background:#1a1c22;color:#f7f6f1;border:1px solid color-mix(in srgb,var(--paper) 65%,transparent);
- border-radius:14px;box-shadow:0 20px 42px #0009;overflow:hidden;
-}
-#recognition .certificate-photo{display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:8px;background:#0e1014}
-#recognition .certificate-photo img{width:100%;height:100%;object-fit:contain;min-height:0;display:block;filter:none}
-#recognition .certificate-caption{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 13px;background:#1a1c22;min-width:0;border-top:1px solid #ffffff1a}
-#recognition .certificate-caption>span:first-child{min-width:0}
-#recognition .certificate-caption strong{display:block;font-size:clamp(.97rem,1.36vw,1.35rem);line-height:1.16;letter-spacing:-.035em;max-width:none;margin:0;color:var(--white)}
-#recognition .certificate-caption small{display:block;font:600 clamp(.58rem,.74vw,.75rem)/1.33 Plex,monospace;letter-spacing:0;color:var(--paper);margin-top:5px}
-#recognition .certificate-expand{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#ffffff12;color:var(--paper)}
-#recognition .certificate-expand svg{position:static;width:17px;height:17px}
-.certificate-open{margin-top:16px}
-@media(max-width:730px),(max-aspect-ratio:4/5) and (max-width:1024px){
- #recognition .milestone.has-certificate{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);aspect-ratio:2.05;padding:0}
- #recognition .certificate-photo{padding:6px}
- #recognition .certificate-caption{flex-direction:column;align-items:flex-start;justify-content:center;padding:10px;border-top:0;border-left:1px solid #ffffff1a;gap:9px}
- #recognition .certificate-caption strong{font-size:clamp(.98rem,4.1vw,1.23rem)}
- #recognition .certificate-caption small{font-size:clamp(.61rem,2.75vw,.74rem)}
- #recognition .certificate-expand{width:29px;height:29px}
-}
-@media(max-height:560px),(prefers-reduced-motion:reduce){
- #recognition .milestone.has-certificate{height:auto;min-height:180px}
-}
-
-/* Paired certificate fly-through. A single oversized torso stays in the
-   centre while cards travel on two independent, overlapping depth lanes. */
-#recognition .gallery{background:radial-gradient(ellipse at 50% 52%,#303640 0%,#1b2028 33%,#101216 75%);}
-#recognition .gallery h2{top:4.5%;z-index:40;pointer-events:none}
-#recognition .galleryArt{top:53%;width:min(49vw,76svh);z-index:0}
-#recognition .gallery .wake{top:53%;width:min(49vw,76svh)}
-#recognition #return{inset:15% 22% -4%;z-index:4;scale:1;transform:none;mask-image:linear-gradient(#000 0 61%,transparent 96%)}
+/* Vault: the robot is the physical occluder between the rear and front deck.
+   Keep all record assets upright and preserve their intrinsic proportions. */
+#recognition{background:#0d1016;--glow:#ffc400}
+#recognition .gallery{background:radial-gradient(ellipse at 50% 48%,#343b47 0%,#191d26 36%,#0b0e14 79%);}
+#recognition .gallery h2{top:4.5%;z-index:60;pointer-events:none;text-shadow:0 3px 14px #080b11,0 0 18px #080b11}
+#recognition .gallery h2 span{display:inline-block}
+#recognition .galleryArt,#recognition .gallery .wake{top:49%;width:min(48vw,75svh);z-index:0}
+#recognition .galleryArt{opacity:var(--approach);border-color:#d5def348}
+#recognition .galleryArt:before{background:radial-gradient(circle,#ffeab7 0%,var(--glow) 65%,color-mix(in srgb,var(--glow) 60%,#101216) 100%);box-shadow:0 0 90px color-mix(in srgb,var(--glow) 24%,transparent)}
+#recognition .galleryArt i{border:1px dashed #d8e5ff4d}
+#recognition .vault-warp{position:absolute;inset:0;width:100%;height:100%;visibility:visible!important;pointer-events:none;z-index:1}
+#recognition #return{inset:15% 22% -4%;z-index:10;scale:1;transform:none;mask-image:linear-gradient(#000 0 79%,transparent 100%)}
 #recognition #return:before{display:none}
+/* Blend the cropped lower torso into the stage, rather than ghosting
+   incoming records through the robot itself. Near cards remain above this. */
+#recognition .gallery:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:11;background:linear-gradient(transparent 68%,#0b0e1480 85%,#0b0e14 97%)}
 #recognition #return>.poster{object-fit:contain;object-position:center 50%}
-#recognition .floor{top:78%;height:36%;opacity:.45}
-#recognition #decks{z-index:auto}
-#recognition .milestone{top:51%;width:min(24vw,365px);min-height:0;height:auto;isolation:isolate;transform-origin:center;outline-offset:3px}
-#recognition .milestone.has-certificate,#recognition .milestone.activity-card{
+#recognition .floor{top:78%;height:36%;opacity:.22}
+#recognition #decks{position:absolute;inset:0;pointer-events:none;z-index:auto}
+#recognition .milestone{
+ top:50%;left:50%;width:var(--vault-card-width,min(24.2vw,365px));min-height:0;height:auto;
+ isolation:isolate;transform-origin:center;outline-offset:3px;backface-visibility:hidden;
+}
+#recognition .milestone.has-certificate,#recognition .milestone.activity-card,#recognition .milestone.vault-project{
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
  aspect-ratio:1.25;min-height:0;padding:0;gap:0;text-align:left;align-items:stretch;justify-content:stretch;
- background:#1a1c22;color:#f7f6f1;border:1px solid color-mix(in srgb,var(--paper) 65%,transparent);
- border-radius:12px;overflow:hidden;box-shadow:0 20px 45px #0009;
+ background:#171b22;color:#f7f6f1;border:1px solid color-mix(in srgb,var(--paper) 63%,transparent);
+ border-radius:12px;overflow:hidden;box-shadow:0 15px 38px #000a,0 0 14px color-mix(in srgb,var(--paper) 8%,transparent);
 }
-#recognition .activity-card:before,#recognition .activity-card:after{display:none}
-#recognition .activity-art{background:radial-gradient(circle at center,#4a3916,#191a20 64%);overflow:hidden}
+#recognition .milestone.vault-project{aspect-ratio:1.45;border-color:#cbdcf83d}
+#recognition .milestone.vault-project:before,#recognition .milestone.vault-project:after,#recognition .activity-card:before,#recognition .activity-card:after{display:none}
+#recognition .certificate-photo{display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:7px;background:#0c1017;overflow:hidden}
+#recognition .certificate-photo img{width:100%;height:100%;object-fit:contain;min-height:0;display:block;filter:none}
+#recognition .vault-project .certificate-photo{padding:0;background:#0c1017}
+#recognition .vault-project .certificate-photo img{object-fit:contain}
+#recognition .activity-art{background:radial-gradient(circle at center,#4a3916,#191a20 64%)}
 #recognition .activity-art .artwork{position:static;z-index:auto;color:var(--paper);opacity:.85;height:70%;width:auto;max-width:75%;stroke-width:1.2}
-#recognition .certificate-caption strong{font-size:clamp(.89rem,1.28vw,1.24rem)}
-#recognition .certificate-caption small{font-size:clamp(.58rem,.8vw,.76rem)}
-#recognition .pages{bottom:3%;z-index:45;max-width:94%;justify-content:center;flex-wrap:wrap;overflow:visible;gap:4px;background:#121419e8;border:1px solid #ffffff22;border-radius:18px;padding:6px;backdrop-filter:blur(12px)}
-#recognition .pages button{font-size:clamp(.59rem,.79vw,.74rem);padding:9px 12px;color:#a9adb8;letter-spacing:.02em;white-space:nowrap}
-#recognition .pages button.is-current{color:var(--gold);border-color:#ffca4545;background:#ffca4510}
-#recognition .pages button:hover,#recognition .pages button:focus-visible{color:white;border-color:#fff6}
-#recognition .track{z-index:46}
-#recognition .flight-lines{position:absolute;inset:15% 0 8%;pointer-events:none;z-index:0;overflow:hidden;opacity:.5}
-#recognition .flight-lines i{position:absolute;top:46%;left:50%;width:61%;height:1px;transform-origin:left center;
- background:linear-gradient(90deg,#ffcb3300,#ffcb334d 35%,#a1b2dc25 75%,transparent);transform:rotate(var(--ray))}
-#recognition .flight-lines i:nth-child(1){--ray:-22deg}
-#recognition .flight-lines i:nth-child(2){--ray:4deg}
-#recognition .flight-lines i:nth-child(3){--ray:25deg}
-#recognition .flight-lines i:nth-child(4){--ray:158deg}
-#recognition .flight-lines i:nth-child(5){--ray:176deg}
-#recognition .flight-lines i:nth-child(6){--ray:204deg}
+#recognition .certificate-caption{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 12px;background:#171b22;min-width:0;border-top:1px solid #ffffff1a}
+#recognition .certificate-caption>span:first-child{min-width:0}
+#recognition .certificate-caption strong{display:block;font-size:clamp(.91rem,1.22vw,1.23rem);line-height:1.14;letter-spacing:-.035em;max-width:none;margin:0;color:var(--white);transform-origin:left center}
+#recognition .certificate-caption small{display:block;font:600 clamp(.58rem,.79vw,.76rem)/1.28 Plex,monospace;letter-spacing:0;color:var(--paper);margin-top:5px}
+#recognition .certificate-expand{display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:50%;background:#ffffff12;color:var(--paper)}
+#recognition .certificate-expand svg{position:static;width:15px;height:15px}
+#recognition .milestone:focus-visible{outline:2px solid var(--gold)}
+.certificate-open{margin-top:16px}
+
+/* A compact scrolling index; the spring indicator lives in the inner rail
+   and tracks the single record crossing the reading plane. */
+#recognition .vault-controls{
+ position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:65;
+ display:flex;align-items:center;gap:7px;width:min(780px,92vw);padding:6px;border:1px solid #ffffff27;border-radius:18px;
+ background:#11151deb;box-shadow:0 8px 32px #0006;backdrop-filter:blur(12px);
+}
+#recognition .vault-rail{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);touch-action:pan-x}
+#recognition .vault-rail::-webkit-scrollbar{display:none}
+#recognition .pages{
+ position:relative;inset:auto;display:flex;justify-content:flex-start;align-items:center;flex-wrap:nowrap;gap:3px;width:max-content;max-width:none;
+ overflow:visible;white-space:nowrap;padding:0 2px;background:none;
+}
+#recognition .pages button{font-size:clamp(.66rem,.82vw,.79rem);padding:9px 12px;white-space:nowrap;flex:none;letter-spacing:.015em;position:relative;border:1px solid transparent;color:#b0b6c3;z-index:1}
+#recognition .pages button:hover,#recognition .pages button:focus-visible{color:#fff;border-color:#fff5}
+#recognition .pages.spring-pills .spring-indicator{background:linear-gradient(145deg,#ffcc4532,#ffcc450f);border:1px solid #ffc94c99;box-shadow:0 0 13px #ffbe001d}
+#recognition .pages.spring-pills button.is-current{border-color:transparent;background:transparent;color:#ffda6a}
+#recognition .vault-browse{flex:none;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #f4ca585c;border-radius:12px;color:#ffdb70;font-size:.83rem;white-space:nowrap;background:#ffd1490c}
+#recognition .vault-browse:hover,#recognition .vault-browse:focus-visible{background:#ffd14924}
+#recognition .vault-browse svg{width:15px;height:15px}
+#recognition .track{height:3px;z-index:66;box-shadow:0 0 12px #ffc40055;border-radius:0 4px 4px 0}
+.vault-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px 24px 26px}
+.vault-directory-card{display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:11px;padding:9px;border-radius:10px;border:1px solid #ffffff26;background:#15181f;text-align:left;min-width:0}
+.vault-directory-card:hover,.vault-directory-card:focus-visible{border-color:var(--gold)}
+.vault-directory-thumb{display:grid;place-items:center;width:80px;aspect-ratio:1.35;overflow:hidden;border-radius:5px;background:#0c1017}
+.vault-directory-thumb img{width:100%;height:100%;object-fit:contain}
+.vault-directory-thumb .artwork{width:60%;height:80%;color:var(--gold)}
+.vault-directory-card strong{display:block;font-size:.95rem;line-height:1.15}
+.vault-directory-card small{display:block;font:.72rem/1.3 Plex,monospace;color:#b6bbc4;margin-top:5px}
+.vault-directory-card>svg{width:16px;height:16px;color:var(--gold)}
 @media(max-width:730px),(max-aspect-ratio:4/5) and (max-width:1024px){
  #recognition .gallery h2{top:4%;font-size:clamp(2.35rem,10vw,3.25rem)}
- #recognition .galleryArt,#recognition .gallery .wake{top:37%;width:min(91vw,49svh)}
- #recognition #return{inset:11% -13% 23%;mask-image:linear-gradient(#000 0 61%,transparent 92%)}
- #recognition .milestone{top:51%;width:min(43vw,255px)}
- #recognition .milestone.has-certificate,#recognition .milestone.activity-card{aspect-ratio:1.14;height:auto}
+ #recognition .galleryArt,#recognition .gallery .wake{top:39%;width:min(91vw,49svh)}
+ #recognition #return{inset:11% -13% 23%;mask-image:linear-gradient(#000 0 79%,transparent 100%)}
+ #recognition .gallery:after{background:linear-gradient(transparent 53%,#0b0e14d9 71%,#0b0e14 76%,#0b0e14 100%)}
+ #recognition .milestone{width:var(--vault-card-width,min(46vw,255px))}
+ #recognition .milestone.has-certificate,#recognition .milestone.activity-card{aspect-ratio:1.13;height:auto}
+ #recognition .milestone.vault-project{aspect-ratio:1.22}
  #recognition .certificate-photo{padding:4px}
- #recognition .certificate-caption{flex-direction:row;align-items:center;justify-content:space-between;border-left:0;border-top:1px solid #ffffff1a;gap:4px;padding:6px 7px;min-height:50px}
- #recognition .certificate-caption strong{font-size:clamp(.72rem,3.35vw,1rem);line-height:1.08;overflow-wrap:anywhere}
- #recognition .certificate-caption small{font-size:clamp(.51rem,2.3vw,.65rem);line-height:1.16;margin-top:3px}
- #recognition .certificate-expand{width:18px;height:18px;flex-shrink:0}
+ #recognition .vault-project .certificate-photo{padding:0}
+ #recognition .certificate-caption{flex-direction:row;align-items:center;justify-content:space-between;border-left:0;border-top:1px solid #ffffff1a;gap:4px;padding:6px 7px;min-height:43px}
+ #recognition .certificate-caption strong{font-size:clamp(.76rem,3.3vw,1rem);line-height:1.1;overflow-wrap:anywhere}
+ #recognition .certificate-caption small{font-size:clamp(.52rem,2.28vw,.65rem);line-height:1.16;margin-top:3px}
+ #recognition .certificate-expand{width:18px;height:18px}
  #recognition .certificate-expand svg{width:12px;height:12px}
- #recognition .pages{bottom:2.5%;width:min(94vw,420px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:5px;border-radius:13px}
- #recognition .pages button{font-size:clamp(.55rem,2.48vw,.72rem);padding:7px 3px;white-space:nowrap;letter-spacing:0}
- #recognition .flight-lines{inset:18% 0 10%}
- #recognition .flight-lines i{top:33%;width:100%}
- #recognition .flight-lines i:nth-child(1){--ray:31deg}
- #recognition .flight-lines i:nth-child(2){--ray:52deg}
- #recognition .flight-lines i:nth-child(3){--ray:72deg}
- #recognition .flight-lines i:nth-child(4){--ray:108deg}
- #recognition .flight-lines i:nth-child(5){--ray:128deg}
- #recognition .flight-lines i:nth-child(6){--ray:149deg}
+ #recognition .vault-controls{bottom:2.6%;width:94vw;gap:4px;padding:5px;border-radius:13px}
+ #recognition .pages button{font-size:clamp(.58rem,2.7vw,.74rem);padding:8px 8px;letter-spacing:0}
+ #recognition .vault-browse{font-size:.75rem;padding:8px;gap:5px}
+ #recognition .vault-browse svg{width:13px;height:13px}
+ .vault-directory{grid-template-columns:1fr;padding:12px}
 }
 @media(max-height:560px),(prefers-reduced-motion:reduce){
  #recognition,#recognition .gallery{height:auto}
  #recognition .gallery h2{position:relative;top:auto}
  #recognition #return{position:relative;inset:auto;scale:1;height:clamp(260px,56vw,500px);width:min(90vw,680px);display:block}
  #recognition #decks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));width:min(100%,1120px);gap:18px;position:relative;inset:auto}
- #recognition .milestone{position:relative;inset:auto;width:100%;height:auto;transform:none!important;opacity:1!important;pointer-events:auto}
- #recognition .milestone.has-certificate,#recognition .milestone.activity-card{height:auto;aspect-ratio:1.22;min-height:0}
+ #recognition .milestone{position:relative;inset:auto;width:100%;height:auto;transform:none!important;opacity:1!important;pointer-events:auto;visibility:visible!important}
+ #recognition .milestone.has-certificate,#recognition .milestone.activity-card{height:auto;aspect-ratio:1.25;min-height:0}
+ #recognition .milestone.vault-project{height:auto;aspect-ratio:1.45}
  #recognition .certificate-caption{min-height:55px}
- #recognition .flight-lines,#recognition .pages{display:none}
+ #recognition .vault-warp,#recognition .vault-controls,#recognition .track,#recognition .gallery:after{display:none}
 }
-
-/* The two luminous jelly capsules physically travel to the new pair. */
-#recognition .pages.spring-pills .spring-indicator{
- background:linear-gradient(145deg,#ffcc4527,#ffcc450d);
- border:1px solid #ffc94c90;box-shadow:0 0 15px #ffbe0020;
-}
-#recognition .pages.spring-pills button{z-index:1;transition:color .22s,border-color .22s}
-#recognition .pages.spring-pills button.is-current{border-color:transparent;background:transparent;color:#ffda6a}
-#recognition .gallery h2 span{display:inline-block}
-#recognition .certificate-caption strong{transform-origin:left center}
 @media(prefers-reduced-motion:no-preference){
- #recognition .track{height:4px;box-shadow:0 0 12px #ffc4006b;border-radius:0 4px 4px 0}
- #recognition .pages button:active{scale:.94 .9}
+ #recognition .pages button:active,#recognition .vault-browse:active{scale:.94 .92}
 }

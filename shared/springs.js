@@ -20,8 +20,8 @@ export function pop(el,delay=0,amount=1){
  ],480,delay,'cubic-bezier(.25,.65,.35,1)')
 }
 
-// One track per active item, with responsive measured geometry. Two tracks
-// serve the paired milestone controls; one serves the archive filters.
+// One track per active item, with responsive measured geometry. The Vault
+// and archive filters each use a single track.
 // Retarget from the current *rendered* position if the visitor scrolls fast.
 export function springPills(group,slots=1){
  const buttons=[...group.querySelectorAll(':scope > button')];
