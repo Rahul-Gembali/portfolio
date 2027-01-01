@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import unittest
 from html.parser import HTMLParser
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('builder', ROOT/'scripts/build.py')
@@ -39,6 +40,20 @@ class BuildTests(unittest.TestCase):
         for path, contents in builder.assemble().items():
             self.assertEqual((ROOT/path).read_text(), contents, f'{path} is stale')
         self.check_markup(builder.assemble()['index.html'])
+
+    def test_search_discovery(self):
+        home = 'https://rahul-gembali.vercel.app/'
+        head = builder.assemble()['index.html'].split('</head>', 1)[0]
+        self.assertEqual(head.count(f'<link rel="canonical" href="{home}">'), 1)
+        self.assertIn(f'<meta property="og:url" content="{home}">', head)
+        self.assertIn('name="google-site-verification"', head)
+        urls = ElementTree.parse(ROOT/'sitemap.xml').findall(
+            '{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
+        self.assertEqual([url.text for url in urls], [home])
+        robots = (ROOT/'robots.txt').read_text()
+        self.assertIn('User-agent: *\nAllow: /', robots)
+        self.assertIn(f'Sitemap: {home}sitemap.xml', robots)
+        self.assertNotIn('Disallow:', robots)
 
     def test_versioned_module_imports(self):
         html = builder.assemble()['index.html']
