@@ -14,7 +14,7 @@ Run `python -m http.server 8000` from this folder, then open http://localhost:80
 
 ## Maintain or extend
 
-Start with [AGENTS.md](AGENTS.md) and [CODEMAP.md](CODEMAP.md), which give coding agents exact section paths, dependencies and examples. The seven sections live under `sections/`: hero, work, archive, journey, milestones, about and contact. Their order and visibility are controlled by `site.config.json`. Edit each section's own source rather than the generated root files.
+Start with [AGENTS.md](AGENTS.md) and [CODEMAP.md](CODEMAP.md), which give coding agents exact section paths, dependencies and examples. The eight sections live under `sections/`: hero, work, archive, journey, milestones, credentials, about and contact. Their order and visibility are controlled by `site.config.json`. Edit each section's own source rather than the generated root files.
 
 ```sh
 python scripts/build.py
@@ -25,7 +25,7 @@ python -m http.server 8000
 
 Commit the generated `index.html`, `site.css` and `app.js` with the source changes. GitHub Pages serves them directly. No remote project needs to change.
 
-Certificate scans are not yet included: the gallery contains illustrated summaries until Rahul supplies redacted images. The expected 2030 graduation date is an estimate.
+The featured gallery and Early explorations use upright copies of genuine certificates, with personal identifiers redacted where needed. Application-only activities are identified as such; private source forms are not included. The expected 2030 graduation date is an estimate.
 
 The robot is an unofficial fan interpretation of the Strike Gundam, adapted from my Mecha Lab viewer. The character and associated designs belong to their respective rights holders. Space Grotesk, IBM Plex Mono and Three.js license files are included.
 

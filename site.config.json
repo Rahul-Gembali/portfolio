@@ -26,6 +26,11 @@
       "enabled": true
     },
     {
+      "name": "credentials",
+      "anchor": "credentials",
+      "enabled": true
+    },
+    {
       "name": "about",
       "anchor": "about",
       "enabled": true

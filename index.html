@@ -13,7 +13,7 @@
 <link rel="icon" href="brand.svg">
 <link rel="preload" href="fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/portrait.webp" as="image">
-<link rel="stylesheet" href="site.css?v=ac6be104eeee">
+<link rel="stylesheet" href="site.css?v=c4d03803d6d4">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,13 +28,14 @@
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
 <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3v10ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.3c0-1.5-.6-2.2-1.7-2.2-1.3 0-2.1.9-2.1 2.4V19h-3V9h3v1.4a3.5 3.5 0 0 1 3-1.7c2.5 0 3.8 1.6 3.8 4.5V19Z"/></symbol>
 </defs></svg>
 <a class="skip" href="#work">Skip to projects</a>
 <main id="main">
 <section id="home" class="hero">
 <header class="wrap">
 <a class="brand" href="#home" aria-label="Rahul Gembali home"><img width="62" height="35" src="brand.svg" alt="RG"></a>
-<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#archive">Archive</a><a href="#journey">Journey</a><a href="#about">About</a></nav>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#archive">Archive</a><a href="#journey">Journey</a><a href="#recognition">Milestones</a><a href="#about">About</a></nav>
 <div class="topActions"><a href="#contact" class="talk"><svg><use href="#mail"/></svg>Let's talk</a><button class="round" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div>
 </header>
 <div class="wrap heroMain">
@@ -44,7 +45,11 @@
 <p class="lead">I design interfaces, build games, and explore how AI agents can work together.</p>
 <div class="actions">
 <a class="btn hot" href="#work"><svg><use href="#grid"/></svg>View work</a>
-<a class="btn outline" href="https://github.com/Rahul-Gembali" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub</a>
+<div class="hero-socials" role="group" aria-label="Social and contact links">
+<a class="btn outline social-icon" href="https://github.com/Rahul-Gembali" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub"><svg aria-hidden="true"><use href="#git"/></svg></a>
+<a class="btn outline social-icon" href="https://in.linkedin.com/in/rahul-gembali/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+<a class="btn outline social-icon" href="mailto:rahulgembali2008@gmail.com" aria-label="Email Rahul" title="Email"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+</div>
 </div>
 </div>
 <div class="visual">
@@ -98,7 +103,7 @@
 <div class="timeline">
 <article><p class="mono">2026</p><h3>IGNITE hackathon</h3><p>I built Kestrel for a 25-hour hackathon. Our team presented the simulator in the final evaluation, and I received a Certificate of Achievement.</p></article>
 <article><p class="mono">2026 — 2030 expected</p><h3>BTech in Computer Science and Engineering</h3><p>Avanthi Institute of Engineering and Technology, Andhra Pradesh. I’m in my first year, learning C and building projects outside class.</p></article>
-<article><p class="mono">2026 · One month</p><h3>Cyber Cell intern</h3><p>On-site internship with Visakhapatnam City Police at the Cyber Cell in Yendada and the Commissioner’s Office.</p></article>
+<article><p class="mono">2 July – 6 August 2026</p><h3>Cyber Crime Department intern</h3><p>On-site internship with Visakhapatnam City Police at the Cyber Cell in Yendada and the Commissioner’s Office.</p></article>
 </div></div></section>
 <section id="recognition"><div class="gallery">
 <h2>Milestones<span>.</span></h2>
@@ -109,6 +114,12 @@
 <div id="decks"></div>
 <div class="pages" aria-label="Milestones" role="group"></div><div class="track" aria-hidden="true"></div>
 </div></section>
+<section class="pad" id="credentials">
+<div class="wrap">
+<div class="credentials-header"><h2>Early explorations<span>.</span></h2><p>Space science and school projects</p></div>
+<div id="credential-grid" class="credential-grid"></div>
+</div>
+</section>
 <section id="about" class="pad"><div class="wrap aboutGrid"><div><p class="eyebrow">About me</p><h2>Hi, I’m Rahul<span>.</span></h2></div>
 <div><p class="bio">I’m a first-year computer science student in Andhra Pradesh. I’m drawn to the small details that make an interface feel alive.</p>
 <p>It started with small experiments, like getting an illustrated owl to follow a cursor. With Mecha Lab, I kept asking what would make the movement feel believable. The answer went all the way down to the robot’s ankles.</p>
@@ -118,9 +129,13 @@
 <p class="eyebrow">Open to internships and collaborations</p>
 <h2>Let’s talk<span>.</span></h2>
 <div class="contactLine"><a class="email" href="mailto:rahulgembali2008@gmail.com">rahulgembali2008@gmail.com</a><button class="round" id="copy" aria-label="Copy email address" title="Copy email"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button><span id="feedback" role="status"></span></div>
-<div class="end"><img src="brand.svg" alt="RG" width="48" height="27"><a href="https://github.com/Rahul-Gembali" target="_blank" rel="noopener">GitHub</a><a href="https://in.linkedin.com/in/rahul-gembali/" target="_blank" rel="noopener">LinkedIn</a><a href="#home">Back to top</a></div>
+<div class="contact-actions actions">
+<a class="btn hot" href="mailto:rahulgembali2008@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Send email<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="btn outline" href="https://in.linkedin.com/in/rahul-gembali/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>Connect on LinkedIn<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<div class="end"><img src="brand.svg" alt="RG" width="48" height="27"><a href="https://github.com/Rahul-Gembali" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a><a href="https://in.linkedin.com/in/rahul-gembali/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a><a href="#home">Back to top</a></div>
 </div></footer>
 </main>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="dialogInside"><div class="dialogBar"><h2 id="detailTitle"></h2><button class="round" id="dismiss" aria-label="Close" autofocus><svg><use href="#close"/></svg></button></div><div id="detailBody"></div></div></dialog>
-<script type="module" src="app.js?v=ac6be104eeee"></script>
+<script type="module" src="app.js?v=c4d03803d6d4"></script>
 </body></html>

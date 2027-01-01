@@ -1,12 +1,19 @@
 import {$,small,still,icon} from '../../shared/dom.js';
-import {show,enlarge,projectLinks} from '../../shared/dialog.js';
+import {body,show,enlarge,projectLinks} from '../../shared/dialog.js';
 import {milestones} from './data.js';
 export function init(){
- function milestone(m){
-  if(m.image){enlarge(m.title,m.image,m.stamp);return}
-  show(m.title,'<div class="prose storyText" style="--paper:'+m.paper+'">'+illustration(m.art)+'<span class="tag">'+m.stamp+'</span><h3>'+m.subtitle+'</h3><p>'+m.details+'</p>'+(m.projectRepo?projectLinks(m.projectRepo,m.projectCta??'Explore project'):'')+'</div>')
+ function certificate(m){
+  enlarge(m.title,m.image,m.stamp+' — '+m.subtitle+(m.redacted?' (roll number redacted)':''),()=>story(m),'Details');
  }
- // Small line illustrations distinguish the three stories while scans are pending.
+ function story(m){
+  show(m.title,'<div class="prose storyText" style="--paper:'+m.paper+'">'+illustration(m.art)+'<span class="tag">'+m.stamp+'</span><h3>'+m.subtitle+'</h3><p>'+m.details+'</p>'+(m.image?'<button class="btn outline certificate-open">'+icon('expand')+'View certificate</button>':'')+(m.projectRepo?projectLinks(m.projectRepo,m.projectCta??'Explore project'):'')+'</div>');
+  const open=body.querySelector('.certificate-open');
+  if(open)open.onclick=()=>certificate(m);
+ }
+ function milestone(m){
+  if(m.image)certificate(m);else story(m)
+ }
+ // Small original line illustrations for milestones without a scan.
  const art=[
   '<path d="M18 57 40 35h20l22 22-22 22H40zM18 57h64M50 35v44"/><g fill="currentColor"><path d="m50 47 8 10-8 10-8-10z"/></g>'+[[21,28],[79,28],[21,85],[79,85]].map(([x,y])=>'<g transform="translate('+x+' '+y+')"><circle r="17"/><circle r="12"/><path d="M-8 0H8M0-8V8"/></g>').join('')+'<path d="m32 40 18 17 18-17M32 74l18-17 18 17"/>',
   '<path d="M50 10 89 25v28q0 31-39 47Q11 84 11 53V25ZM50 18l32 12v23q0 26-32 39-32-13-32-39V30Z"/><g transform="translate(50 53)"><circle r="22"/><circle r="15"/><path d="M-31 0H31M0-31V31M-8 0l6 6 12-14"/></g>',
@@ -20,9 +27,10 @@ export function init(){
  if(count!==3)section.style.setProperty('--milestone-height',(100+count*67)+'svh');
  const cards=milestones.map((m,i)=>{
   const b=document.createElement('button');
-  b.className='milestone';b.style.setProperty('--paper',m.paper);
-  b.innerHTML=m.image?'<img loading="lazy" alt="'+m.title+'" src="'+m.image+'">':
+  b.className='milestone'+(m.image?' has-certificate':'');b.style.setProperty('--paper',m.paper);
+  b.innerHTML=m.image?'<span class="certificate-photo"><img loading="lazy" decoding="async" alt="" src="'+m.image+'"></span><span class="certificate-caption"><span><strong>'+m.title+'</strong><small>'+m.stamp+'</small></span><span class="certificate-expand" aria-hidden="true">'+icon('expand')+'</span></span>':
    illustration(m.art)+'<span class="stamp">0'+(i+1)+' &nbsp; / &nbsp; '+m.label+'</span>'+icon('expand')+'<strong>'+m.title+'</strong><span class="stamp">'+m.stamp+'</span>';
+  b.setAttribute('aria-label',(m.image?'View certificate: ':'View milestone: ')+m.title);
   b.onclick=()=>milestone(m);deck.appendChild(b);
   const tab=document.createElement('button');
   tab.textContent=m.label;tab.setAttribute('aria-label','View '+m.label+' milestone');

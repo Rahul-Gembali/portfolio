@@ -9,6 +9,7 @@ Use these repo-root slash paths in coding-agent requests. The compiled static pa
 | `/sections/archive` | Smaller projects, categories, archive cards, scroll-driven F1 frame sequence |
 | `/sections/journey` | Education, hackathon and internship timeline |
 | `/sections/milestones` | Scroll gallery, achievement/certificate records, card motion, second robot host |
+| `/sections/credentials` | Secondary certificate cards and early interests (including application-only activities) |
 | `/sections/about` | Biography and learning interests |
 | `/sections/contact` | Email, copy button and social links |
 | `/site.config.json` | Enable, disable, add, and order sections |
@@ -24,6 +25,7 @@ Use these repo-root slash paths in coding-agent requests. The compiled static pa
 - **Add a featured project:** `/sections/work/data.js`. Duplicate an entry with a unique key; use its key for `assets/<key>.webp`. Add title, label/category, repo name, CTA, tech, alt, summary and story. The list, counters and arrows derive from data. Set `embed:false` if the live page disallows frames. Optional `theme:'ananta'`, `'kestrel'` or `'campus'` reuses an existing visual theme. For a new theme, edit only Work's style and motion files. If making it first, update the static no-JS fallback in Work's markup too.
 - **Add a small project:** `/sections/archive/data.js`. Append `[id,title,category,repo,description]` and a matching `assets/<id>.webp`. Existing categories are Motion, Games and Tools. Add new category buttons in Archive's HTML if needed.
 - **Add a certificate:** `/sections/milestones/data.js`. Add a redacted scan to `assets/` then set `image:'assets/filename.webp'` on the matching record. For a new record provide title, label, stamp, subtitle, details, paper color and optional illustration index (`art:0`, 1 or 2), glow, projectRepo and projectCta. The card list, page buttons and scroll positions are computed from the record count. The original three-card choreography is preserved; additional counts use evenly spaced scroll windows. Keep tab labels short. Large collections may need paging/layout refinement on mobile.
+- **Add an earlier or secondary certificate:** `/sections/credentials/data.js`. Supply title, issuer, status, description, accent and optional image. Do not attach application forms with private data; label application-only records accurately. Current public certificate scans are in `assets/certificates/`. Keep originals private, use upright copies, redact personal identifiers and strip metadata.
 - **Change college details:** `/sections/journey/section.html`. For bio use `/sections/about/section.html`.
 - **Hide the certificate section:** set Milestones `enabled:false` in `/site.config.json`, rebuild. The hero remains functional; conversely, if Hero is disabled, Milestones still hosts the robot (without the hero tilt/pause controls).
 - **Change section order:** reorder records in `/site.config.json`. Navigation to disabled sections is removed; the back-to-top and skip links are repaired.

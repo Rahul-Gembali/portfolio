@@ -17,7 +17,7 @@ dialog.onclose=()=>{
  document.dispatchEvent(new CustomEvent('portfolio:dialog',{detail:false}));
  lastFocus?.focus({preventScroll:true})
 };
-export function enlarge(title,image,alt,back){
+export function enlarge(title,image,alt,back,backLabel='Back'){
  show(title,'<div class="lens"><img alt=""></div><div class="lensTools">'+(back?'<button id="back">Back</button>':'')+'<button id="out" aria-label="Zoom out">−</button><span id="percent" aria-live="polite"></span><button id="in" aria-label="Zoom in">+</button></div>',true);
  const lens=body.querySelector('.lens'),img=lens.firstChild;
  img.src=image;img.alt=alt;
@@ -31,7 +31,7 @@ export function enlarge(title,image,alt,back){
    lens.scrollTop=y*lens.scrollHeight-lens.clientHeight/2;
    $('percent').textContent=Math.round(level*100)+'%';$('out').disabled=level===1;$('in').disabled=level===4
  }
- if(back)$('back').onclick=back;
+ if(back){$('back').textContent=backLabel;$('back').onclick=back}
  $('in').onclick=()=>set(level+.5);$('out').onclick=()=>set(level-.5);
  img.onclick=()=>set(level===1?2:1);
  set(1)
