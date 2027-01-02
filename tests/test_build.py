@@ -91,6 +91,21 @@ class BuildTests(unittest.TestCase):
                     if slug != related['slug']:
                         self.assertIn(f'href="../{related["slug"]}/"', page)
 
+    def test_favicon(self):
+        import struct
+        files = builder.assemble()
+        self.assertIn('<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">', files['index.html'])
+        for name in ('favicon.png', 'apple-touch-icon.png'):
+            png = (ROOT/name).read_bytes()
+            self.assertEqual(png[:8], b'\x89PNG\r\n\x1a\n')
+            side = 192 if name == 'favicon.png' else 180
+            self.assertEqual(struct.unpack('>II', png[16:24]), (side, side))
+        self.assertEqual((ROOT/'favicon.ico').read_bytes()[:4], b'\x00\x00\x01\x00')
+        for path, html in files.items():
+            if path.startswith('projects/') and path.endswith('.html'):
+                self.assertIn('href="../../favicon.png"', html)
+        self.assertIn('href="../favicon.png"', (ROOT/'resume/index.html').read_text())
+
     def test_social_preview(self):
         head = builder.assemble()['index.html'].split('</head>', 1)[0]
         url = 'https://rahul-gembali.vercel.app/assets/social-preview.jpg'

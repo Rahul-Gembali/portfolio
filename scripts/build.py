@@ -87,7 +87,8 @@ def project_pages(projects, person):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{summary}">
 <meta name="twitter:image" content="{home}assets/social-preview.jpg">
-<link rel="icon" href="../../brand.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
 {structured}
 </head>

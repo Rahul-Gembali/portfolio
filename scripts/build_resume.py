@@ -25,7 +25,7 @@ def html_page(d):
     projects = "".join(f'<article class="article"><h3><a href="{e(p["url"])}">{e(p["title"])}</a> <span class="tech">| {e(p["tech"])}</span></h3><p>{e(p["detail"])}</p></article>' for p in d["projects"])
     achievements = "".join(f'<article class="article"><h3>{e(a["title"])}</h3><p>{e(a["detail"])}</p></article>' for a in d["achievements"])
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>{e(d['name'])} - Résumé</title><link rel="icon" href="../brand.svg"><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>{e(d['name'])} - Résumé</title><link rel="icon" type="image/png" sizes="192x192" href="../favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"><link rel="stylesheet" href="style.css"></head>
 <body><nav class="toolbar" aria-label="Résumé actions"><a href="../">← Back to portfolio</a><a class="download" href="{FILENAME}" download>Download PDF ↓</a></nav>
 <main class="paper"><header><h1>{e(d['name'])}</h1><p class="headline">{e(d['headline'])}</p><p class="location">{e(d['location'])}</p><div class="links">{links}</div></header>
 <section>{heading('Profile')}<p>{e(d['summary'])}</p></section>
